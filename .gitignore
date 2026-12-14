@@ -1,0 +1,21 @@
+# Secrets — NEVER commit (GitHub token, DB URLs, JWT secrets)
+.env
+backend/.env
+
+# Design source archives (large binaries)
+stitch_*.zip
+
+# Logs & local noise
+*.log
+*.err
+utter_app_log.txt
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tooling state
+.commandcode/

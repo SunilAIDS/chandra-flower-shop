@@ -1,0 +1,31 @@
+# Render blueprint — Chandra Flower Shop backend + managed Postgres
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: chandra-flower-shop-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    # Idempotent schema apply + seed (users + 200-product catalog) before each deploy
+    preDeployCommand: npm run migrate
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: chandra-flower-shop-db
+          property: connectionString
+    autoDeploy: true
+
+databases:
+  - name: chandra-flower-shop-db
+    plan: free
+    databaseName: flower_shop
+    user: flower_shop
