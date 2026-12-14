@@ -5,6 +5,7 @@ import '../state/user_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ui_kit.dart';
 import 'home_screen.dart';
+import 'otp_login_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -326,9 +327,16 @@ class _LoginScreenState extends State<LoginScreen> {
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Coming soon')),
-            );
+            if (label == 'Phone OTP') {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const OtpLoginScreen()),
+              );
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Coming soon')),
+              );
+            }
           },
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,

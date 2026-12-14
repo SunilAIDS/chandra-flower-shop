@@ -38,6 +38,21 @@ CREATE TABLE IF NOT EXISTS order_items (
   price NUMERIC(10,2) NOT NULL
 );
 
+-- Phone OTP login (added v2.1)
+ALTER TABLE users ADD COLUMN IF NOT EXISTS phone VARCHAR(32);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone ON users (phone) WHERE phone IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS phone_otps (
+  id SERIAL PRIMARY KEY,
+  phone VARCHAR(32) NOT NULL,
+  code_hash VARCHAR(255) NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  expires_at TIMESTAMP NOT NULL,
+  consumed_at TIMESTAMP,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_phone_otps_phone ON phone_otps (phone, created_at DESC);
+
 CREATE INDEX IF NOT EXISTS idx_products_location_size ON products (location, size_type);
 CREATE INDEX IF NOT EXISTS idx_products_category ON products (category);
 CREATE INDEX IF NOT EXISTS idx_orders_user ON orders (user_id);

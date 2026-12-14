@@ -111,6 +111,36 @@ class ApiService {
     return User.fromJson(Map<String, dynamic>.from(data['user']));
   }
 
+  /// Step 1: request a phone OTP (Twilio SMS). Returns the raw response map,
+  /// which includes `devCode` only while SMS is not configured (testing).
+  static Future<Map<String, dynamic>> requestPhoneOtp(String phone) async {
+    return _request('POST', '/auth/otp/request', body: {'phone': phone});
+  }
+
+  /// Step 2: verify OTP -> auto-register/login, saves token.
+  static Future<User> verifyPhoneOtp(
+    String phone,
+    String code, {
+    String? name,
+    String location = 'salem',
+  }) async {
+    final data = await _request(
+      'POST',
+      '/auth/otp/verify',
+      body: {
+        'phone': phone,
+        'code': code,
+        if (name != null && name.isNotEmpty) 'name': name,
+        'location': location,
+      },
+    );
+    final token = data['token'];
+    if (token != null) {
+      await saveToken(token);
+    }
+    return User.fromJson(Map<String, dynamic>.from(data['user']));
+  }
+
   static Future<User> getMe(String token) async {
     final data = await _request('GET', '/auth/me', token: token, auth: true);
     return User.fromJson(Map<String, dynamic>.from(data['user']));
