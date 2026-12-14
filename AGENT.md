@@ -69,14 +69,13 @@ D:\Chandra Flower shop\
 
 ## Current verified state (last check)
 
-- Backend: all JS files pass `node --check`; health OK; login OK; 46 products seeded across small/big/bulk with image URLs. Order history endpoints now include `imageUrl` for each item (verified via live order: `imageUrl: https://images.unsplash.com/...`).
-- Flutter: `flutter analyze` → No issues found; `flutter build web` → Built successfully.
-- Shop page: auto-advancing 4-banner carousel, search, Small/Big/Bulk filters, staggered animated grid; product cards now have hover-scale, entrance slide/fade, image loading indicator, name/price overlay and floating quick-add button.
-- Product detail: real image with Hero shared-element animation (unique hero tags from shop/home lists), animated add-to-cart.
-- Cart: animated item entrances, animated total, animated checkout success dialog, product thumbnails.
-- Account: checkout/order history now shows product images with animated cards.
-- Home page: auto-advancing flower banner carousel, order-type cards, stats strip, "Why Choose Us", "Shop by Occasion", Intro/About cards, Featured and Best Sellers horizontal image lists — all with staggered fade/slide entrance animations.
-- Last verification after these changes: `flutter analyze` → No issues found; `flutter build web` → √ Built build\web.
-- Images: 13 verified working free Unsplash flower photo URLs in `backend/src/db/seed.js` (all HTTP 200 image/jpeg), assigned round-robin to all 44 products — DB confirmed 13 distinct URLs, 44/44 products with images. Shop/Home banner URLs also replaced with verified ones. `seed.js` refreshes image URLs via UPDATE (does not delete products/orders).
-- Design system applied: Primary Blue `#2457D6`, Secondary Violet `#7952C7`, Accent Orange `#FF8A35`, background `#F8F9FF`, surface `#FFFFFF`. `google_fonts` package added for Gelasio (headings) and Lato (body). All red colors replaced with new palette.
-- API base URL in app: `http://localhost:5000/api` (change to `10.0.2.2` for Android emulator, LAN IP for physical device).
+- **Backend (local)**: all JS files pass `node --check`; health OK; login OK (demo/admin); **200-product catalog across 10 categories** (Jasmine 23, Rose 22, Marigold 13, Chrysanthemum 17, Tuberose 12, Kanakambaram 8, Traditional 27, Bouquet 27, Seasonal 24, Pooja 27), all with images + category; `GET /api/products?category=` and `/api/products/categories` verified; FRESH20 discount supported on `POST /api/orders` (`discount` 0–0.5, HTTP 400 outside).
+- **Backend (Render, live)**: https://chandra-flower-shop-api.onrender.com — health/login/products/categories/discount-order all verified in production (200 products, rose=22 filter, order ₹118 → ₹94.40). Service `srv-dcg19p6q1p3s73e74er0` (oregon, free), rootDir `backend`, preDeploy `npm run migrate`, auto-deploy on commit. Note: free service cold-starts after idle (~30–50s).
+- **Database (Render Postgres)**: `dpg-dcg0burl550s73al01qg-a` (oregon, free, **expires 2027-01-13**), migrated with schema + 200 products; IP allowlist `0.0.0.0/0` (empty allowlist silently drops all external connections — if connect fails, re-check this first). Connections need `?sslmode=require`.
+- **GitHub**: https://github.com/SunilAIDS/chandra-flower-shop (public), branch `main`, pushed via token URL (not stored in git config); `.env`/zips/node_modules excluded by root `.gitignore`.
+- **Flutter**: `flutter analyze` → No issues found; `flutter build web` → √ Built build\web.
+- **Design system v2**: all 14 screens redesigned per `stitch_chandra_floral_ui_system` — tokens in `theme/app_theme.dart`, shared widgets in `widgets/ui_kit.dart`, floating 4-tab customer shell + full-screen admin route. Banner, grid entrance, Hero, quantity switcher, success dialog animations in place.
+- **Coupon FRESH20**: coupon state owned by `CartProvider` (`discount`/`payable`/`applyCoupon`), shared by cart + checkout, sent as `discount` to `POST /api/orders` — cart display, checkout bill and charged amount all agree.
+- **API base URL**: `String.fromEnvironment('API_BASE')` — web dev defaults to `http://localhost:5000/api`, native (APK) defaults to the Render URL; override with `--dart-define=API_BASE=...`.
+- **Android**: `android/` platform created (Flutter template), INTERNET permission + cleartext enabled, label "Chandra Flower Shop", release signed with debug key (sideload-ready).
+- **Images**: 200 Pexels/Unsplash URLs in `seed.js` (loaded from `C:\Temp\flower_images.json`), BOM-stripped, per-category mapping with fallbacks; 0 missing images/categories in DB.
