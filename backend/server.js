@@ -28,6 +28,24 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Flower shop backend running on port ${PORT}`);
+
+// Apply the idempotent schema at boot (Render's free plan drops preDeployCommand,
+// so this guarantees new tables/columns exist after every deploy).
+async function ensureSchema() {
+  try {
+    const fs = require('fs');
+    const path = require('path');
+    const { pool } = require('./src/db');
+    const sql = fs.readFileSync(path.join(__dirname, 'src/db/schema.sql'), 'utf8');
+    await pool.query(sql);
+    console.log('Schema ensured.');
+  } catch (e) {
+    console.warn('Schema ensure failed (continuing):', e.message);
+  }
+}
+
+ensureSchema().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Flower shop backend running on port ${PORT}`);
+  });
 });
