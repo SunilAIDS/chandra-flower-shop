@@ -19,3 +19,5 @@ Thumbs.db
 
 # Tooling state
 .commandcode/
+.env.local
+flutter_app/.env.local

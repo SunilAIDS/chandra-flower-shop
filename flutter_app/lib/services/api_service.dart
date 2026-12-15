@@ -12,11 +12,12 @@ class ApiService {
   ///   flutter build apk --dart-define=API_BASE=https://<render-host>/api
   static const String _overrideBase = String.fromEnvironment('API_BASE', defaultValue: '');
 
-  /// Web dev server talks to local backend; native builds default to the
-  /// deployed Render API so the APK works on a real device out of the box.
+  /// Web dev server talks to the local backend. Release web/native builds
+  /// default to the Render API so Vercel/Android work out of the box; pass
+  ///   --dart-define=API_BASE=...   to override.
   static String get baseUrl => _overrideBase.isNotEmpty
       ? _overrideBase
-      : (kIsWeb ? 'http://localhost:5000/api' : 'https://chandra-flower-shop-api.onrender.com/api');
+      : (kReleaseMode ? 'https://chandra-flower-shop-api.onrender.com/api' : 'http://localhost:5000/api');
 
   static const FlutterSecureStorage _storage = FlutterSecureStorage();
 
