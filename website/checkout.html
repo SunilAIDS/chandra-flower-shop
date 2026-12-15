@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Chandra Flower Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2457D6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164D',
+        'secondary': '#7952C7',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EADDFF',
+        'on-secondary-container': '#25005A',
+        'accent-orange': '#FF8A35',
+        'on-accent-orange': '#321300',
+        'accent-orange-container': '#FFEDE5',
+        'on-accent-orange-container': '#743500',
+        'background': '#F8F9FF',
+        'on-background': '#20243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#20243A',
+        'surface-subtle': '#F0F0FB',
+        'on-surface-subtle': '#5D6172',
+        'text-primary': '#20243A',
+        'text-secondary': '#5D6172',
+        'border': '#E8EAF3',
+        'outline': '#E8EAF3',
+        'success': '#22A06B',
+        'on-success': '#002112',
+        'success-container': '#E3F6ED',
+        'on-success-container': '#003822',
+        'error': '#E5484D',
+        'on-error': '#3B0005',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#92011A',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#002112',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'button': '14px',
+        'input': '14px',
+        'card': '18px',
+        'sheet': '24px',
+        'nav': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-padding': '16px',
+        'section-gap': '24px',
+        'card-padding': '14px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'caption': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-bold': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'press-scale': '90ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'shimmer': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'press-scale': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'shimmer': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'press-scale': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'shimmer': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .card-3d { box-shadow: 0 12px 28px rgba(36, 87, 214, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="relative min-h-screen bg-background overflow-x-hidden pb-2xl">
+
+    <!-- Sticky Desktop Web Navbar -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-border shadow-[0_4px_20px_rgba(36,87,214,0.06)]">
+      <div class="max-w-[1280px] mx-auto px-xl h-[76px] flex items-center justify-between gap-lg">
+        <a href="index.html" class="flex items-center gap-sm shrink-0">
+          <div class="w-[40px] h-[40px] rounded-full bg-gradient-to-br from-primary to-secondary p-xs inline-flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-surface inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">local_florist</span>
+            </div>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary block leading-none">Chandra Flower Shop</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Secure Checkout · Salem</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-lg">
+          <span data-design-text-token="label" class="font-label text-label text-on-success-container">1. Delivery ✓</span>
+          <span data-design-text-token="label" class="font-label text-label text-primary">2. Payment</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">3. Confirm</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1280px] mx-auto px-xl pt-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+      <!-- Left Checkout Steps -->
+      <div class="lg:col-span-8 flex flex-col gap-lg">
+        <!-- Address -->
+        <section class="bg-surface rounded-card border border-border p-xl card-3d flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Delivery address</h1>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs sm:col-span-2">
+              <label for="f-name" class="font-label text-label text-text-primary">Full name *</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your full name" class="h-[44px] px-md rounded-input bg-surface-subtle border border-border font-body text-body text-text-primary focus:border-primary focus:ring-0">
+              <span id="e-name" class="font-caption text-caption text-error hidden">Please enter your full name</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="f-phone" class="font-label text-label text-text-primary">Phone *</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" class="h-[44px] px-md rounded-input bg-surface-subtle border border-border font-body text-body text-text-primary focus:border-primary focus:ring-0">
+              <span id="e-phone" class="font-caption text-caption text-error hidden">Enter a valid 10-digit phone number</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="f-city" class="font-label text-label text-text-primary">City *</label>
+              <input id="f-city" name="city" type="text" autocomplete="address-level2" placeholder="City" class="h-[44px] px-md rounded-input bg-surface-subtle border border-border font-body text-body text-text-primary focus:border-primary focus:ring-0">
+              <span id="e-city" class="font-caption text-caption text-error hidden">Please enter your city</span>
+            </div>
+
+            <div class="flex flex-col gap-xs sm:col-span-2">
+              <label for="f-address" class="font-label text-label text-text-primary">Full address *</label>
+              <textarea id="f-address" name="address" rows="3" autocomplete="street-address" placeholder="Door no., street, landmark" class="px-md py-sm rounded-input bg-surface-subtle border border-border font-body text-body text-text-primary focus:border-primary focus:ring-0 resize-none"></textarea>
+              <span id="e-address" class="font-caption text-caption text-error hidden">Please enter your full address</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="f-pincode" class="font-label text-label text-text-primary">Pincode *</label>
+              <input id="f-pincode" name="pincode" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="6-digit pincode" class="h-[44px] px-md rounded-input bg-surface-subtle border border-border font-body text-body text-text-primary focus:border-primary focus:ring-0">
+              <span id="e-pincode" class="font-caption text-caption text-error hidden">Enter a valid 6-digit pincode</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slot -->
+        <section class="bg-surface rounded-card border border-border p-xl card-3d flex flex-col gap-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Delivery slot</h2>
+          <div class="grid grid-cols-2 gap-md" id="slot-group">
+            <button type="button" data-slot="today" class="slot-btn p-lg rounded-DEFAULT bg-primary-container/40 border-[1.5px] border-primary text-left flex items-center justify-between">
+              <span data-design-text-token="body-bold" class="font-body text-body-bold text-text-primary">Today, 4–6 PM</span>
+              <span data-design-text-token="caption" class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-caption text-caption">On time</span>
+            </button>
+            <button type="button" data-slot="tomorrow" class="slot-btn p-lg rounded-DEFAULT bg-surface-subtle border border-border text-left flex items-center justify-between">
+              <span data-design-text-token="body-bold" class="font-body text-body-bold text-text-primary">Tomorrow, 8–10 AM</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Morning pooja</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Payment -->
+        <section class="bg-surface rounded-card border border-border p-xl card-3d flex flex-col gap-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Payment method</h2>
+          <label class="p-lg rounded-DEFAULT bg-primary-container/35 border-[1.5px] border-primary flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-md">
+              <input type="radio" name="webpay" checked class="text-primary focus:ring-primary">
+              <span data-design-text-token="body-bold" class="font-body text-body-bold text-text-primary">UPI / Google Pay (Recommended)</span>
+            </div>
+            <span data-design-text-token="mono" class="font-mono text-mono text-primary">GPay</span>
+          </label>
+          <label class="p-lg rounded-DEFAULT bg-surface-subtle border border-border flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-md">
+              <input type="radio" name="webpay" class="text-primary focus:ring-primary">
+              <span data-design-text-token="body-bold" class="font-body text-body-bold text-text-primary">Credit / Debit Card</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">credit_card</span>
+          </label>
+          <label class="p-lg rounded-DEFAULT bg-surface-subtle border border-border flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-md">
+              <input type="radio" name="webpay" class="text-primary focus:ring-primary">
+              <span data-design-text-token="body-bold" class="font-body text-body-bold text-text-primary">Cash on Delivery (+₹0)</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">payments</span>
+          </label>
+        </section>
+      </div>
+
+      <!-- Right Bill Summary -->
+      <aside class="lg:col-span-4 bg-surface rounded-sheet border border-border p-xl card-3d flex flex-col gap-lg" aria-label="Bill details">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Bill details</h2>
+        <div class="flex flex-col gap-sm">
+          <div class="flex justify-between">
+            <span data-design-text-token="body" class="font-body text-body text-text-secondary">Subtotal (<span id="bill-count">0</span> items)</span>
+            <span data-design-text-token="body-bold" id="bill-subtotal" class="font-body text-body-bold text-text-primary tabular-nums">₹0</span>
+          </div>
+          <div class="flex justify-between">
+            <span data-design-text-token="body" class="font-body text-body text-text-secondary">Delivery</span>
+            <span data-design-text-token="label" class="font-label text-label text-on-success-container">FREE</span>
+          </div>
+          <div class="hidden flex justify-between" id="bill-disc-row">
+            <span data-design-text-token="body" class="font-body text-body text-text-secondary">Discount (<span id="bill-disc-code">FRESH20</span>)</span>
+            <span data-design-text-token="label" id="bill-discount" class="font-label text-label text-on-accent-orange-container tabular-nums">−₹0</span>
+          </div>
+          <div class="pt-md border-t border-border flex items-baseline justify-between">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-text-primary">Total</span>
+            <span data-design-text-token="headline-lg" id="bill-total" class="font-headline text-headline-lg text-primary tabular-nums">₹0</span>
+          </div>
+        </div>
+        <button type="button" id="place-order" class="w-full h-[48px] rounded-button bg-primary text-on-primary font-body text-body-bold inline-flex items-center justify-center gap-sm shadow-[0_8px_24px_rgba(36,87,214,0.2)] press">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+          <span id="place-label">Place Order · ₹0</span>
+        </button>
+        <p data-design-text-token="caption" class="text-center font-caption text-caption text-text-secondary">100% secure payment</p>
+      </aside>
+
+    </main>
+  </div>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  if (!requireAuth()) return;
+  initNav('checkout');
+
+  var COUPON_CODE = 'FRESH20';
+
+  if (Cart.items().length === 0) {
+    toast('Your cart is empty', false);
+    setTimeout(function () { location.href = 'cart.html'; }, 900);
+    return;
+  }
+
+  /* ---- Prefill from profile ---- */
+  var user = Store.user || {};
+  document.getElementById('f-name').value = user.name || '';
+  document.getElementById('f-city').value = user.location || '';
+
+  /* ---- Bill summary ---- */
+  var discRate = parseFloat(localStorage.getItem('cfs_discount') || '0');
+  if (isNaN(discRate) || discRate < 0) discRate = 0;
+  if (discRate > 0.5) discRate = 0.5;
+
+  var subtotal = Cart.subtotal();
+  var count = Cart.count();
+  var discountAmt = Math.round(subtotal * discRate * 100) / 100;
+  var payable = subtotal - discountAmt;
+
+  document.getElementById('bill-count').textContent = count;
+  document.getElementById('bill-subtotal').textContent = fmtINR(subtotal);
+  document.getElementById('bill-total').textContent = fmtINR(payable);
+  if (discRate > 0) {
+    var discRow = document.getElementById('bill-disc-row');
+    discRow.classList.remove('hidden');
+    discRow.classList.add('flex');
+    document.getElementById('bill-discount').textContent = '−' + fmtINR(discountAmt);
+    document.getElementById('bill-disc-code').textContent = COUPON_CODE;
+  }
+  document.getElementById('place-label').textContent = 'Place Order · ' + fmtINR(payable);
+
+  /* ---- Delivery slot toggle ---- */
+  var slotGroup = document.getElementById('slot-group');
+  slotGroup.addEventListener('click', function (e) {
+    var btn = e.target.closest('.slot-btn');
+    if (!btn) return;
+    slotGroup.querySelectorAll('.slot-btn').forEach(function (b) {
+      b.className = 'slot-btn p-lg rounded-DEFAULT bg-surface-subtle border border-border text-left flex items-center justify-between';
+    });
+    btn.className = 'slot-btn p-lg rounded-DEFAULT bg-primary-container/40 border-[1.5px] border-primary text-left flex items-center justify-between';
+  });
+
+  /* ---- Validation ---- */
+  function setError(inputId, errId, message) {
+    var input = document.getElementById(inputId);
+    var err = document.getElementById(errId);
+    if (message) {
+      err.textContent = message;
+      err.classList.remove('hidden');
+      input.classList.add('border-error');
+    } else {
+      err.classList.add('hidden');
+      input.classList.remove('border-error');
+    }
+  }
+
+  function digits(v) {
+    var d = String(v || '').replace(/\D/g, '');
+    if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+    return d;
+  }
+
+  function validate() {
+    var ok = true;
+    var name = document.getElementById('f-name').value.trim();
+    var phone = digits(document.getElementById('f-phone').value);
+    var city = document.getElementById('f-city').value.trim();
+    var address = document.getElementById('f-address').value.trim();
+    var pin = digits(document.getElementById('f-pincode').value);
+
+    if (name.length < 2) { setError('f-name', 'e-name', 'Please enter your full name'); ok = false; }
+    else setError('f-name', 'e-name', '');
+
+    if (!/^\d{10}$/.test(phone)) { setError('f-phone', 'e-phone', 'Enter a valid 10-digit phone number'); ok = false; }
+    else setError('f-phone', 'e-phone', '');
+
+    if (city.length < 2) { setError('f-city', 'e-city', 'Please enter your city'); ok = false; }
+    else setError('f-city', 'e-city', '');
+
+    if (address.length < 5) { setError('f-address', 'e-address', 'Please enter your full address'); ok = false; }
+    else setError('f-address', 'e-address', '');
+
+    if (!/^\d{6}$/.test(pin)) { setError('f-pincode', 'e-pincode', 'Enter a valid 6-digit pincode'); ok = false; }
+    else setError('f-pincode', 'e-pincode', '');
+
+    return ok;
+  }
+
+  ['f-name', 'f-phone', 'f-city', 'f-address', 'f-pincode'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () {
+      if (!document.getElementById(id).classList.contains('border-error')) return;
+      validate();
+    });
+  });
+
+  /* ---- Place order ---- */
+  var placing = false;
+  document.getElementById('place-order').addEventListener('click', function () {
+    if (placing) return;
+    if (!validate()) {
+      toast('Please fix the highlighted fields', false);
+      return;
+    }
+
+    var items = Cart.items();
+    if (!items.length) {
+      toast('Your cart is empty', false);
+      setTimeout(function () { location.href = 'cart.html'; }, 900);
+      return;
+    }
+
+    var btn = this;
+    var label = document.getElementById('place-label');
+    placing = true;
+    btn.disabled = true;
+    btn.classList.add('opacity-60', 'cursor-not-allowed');
+    label.textContent = 'Placing order…';
+
+    api('POST', '/orders', {
+      items: items.map(function (i) { return { productId: i.id, quantity: i.qty }; }),
+      discount: discRate,
+    }).then(function (d) {
+      var order = d.order;
+      localStorage.setItem('cfs_last_order', JSON.stringify({ id: order.id, totalAmount: order.totalAmount }));
+      localStorage.removeItem('cfs_discount');
+      Cart.clear();
+      toast('Order placed!');
+      setTimeout(function () { location.href = 'order-confirmed.html'; }, 500);
+    }).catch(function (e) {
+      placing = false;
+      btn.disabled = false;
+      btn.classList.remove('opacity-60', 'cursor-not-allowed');
+      label.textContent = 'Place Order · ' + fmtINR(payable);
+      toast(e.message, false);
+    });
+  });
+})();
+</script>
+</body></html>

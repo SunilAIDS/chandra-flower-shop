@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed — Chandra Flower Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2457D6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164D',
+        'secondary': '#7952C7',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EADDFF',
+        'on-secondary-container': '#25005A',
+        'accent-orange': '#FF8A35',
+        'on-accent-orange': '#321300',
+        'accent-orange-container': '#FFEDE5',
+        'on-accent-orange-container': '#743500',
+        'background': '#F8F9FF',
+        'on-background': '#20243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#20243A',
+        'surface-subtle': '#F0F0FB',
+        'on-surface-subtle': '#5D6172',
+        'text-primary': '#20243A',
+        'text-secondary': '#5D6172',
+        'border': '#E8EAF3',
+        'outline': '#E8EAF3',
+        'success': '#22A06B',
+        'on-success': '#002112',
+        'success-container': '#E3F6ED',
+        'on-success-container': '#003822',
+        'error': '#E5484D',
+        'on-error': '#3B0005',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#92011A',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#002112',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'button': '14px',
+        'input': '14px',
+        'card': '18px',
+        'sheet': '24px',
+        'nav': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-padding': '16px',
+        'section-gap': '24px',
+        'card-padding': '14px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'caption': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-bold': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'press-scale': '90ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'shimmer': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'press-scale': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'shimmer': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'press-scale': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'shimmer': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <!-- Centered confirmation card (from the mobile mockup) -->
+  <div class="min-h-screen w-full flex items-center justify-center px-4 py-xl">
+    <main class="relative w-full max-w-[390px] min-h-[640px] bg-surface border border-border rounded-sheet shadow-blue overflow-hidden px-page-padding py-2xl flex flex-col justify-between gap-xl">
+
+      <!-- Subtle Confetti Petals -->
+      <svg aria-hidden="true" class="pointer-events-none absolute top-8 left-6 w-24 h-24 text-accent-orange opacity-[0.18]" viewBox="0 0 100 100" fill="currentColor">
+        <ellipse cx="25" cy="25" rx="6" ry="12" transform="rotate(-25 25 25)"></ellipse>
+        <ellipse cx="75" cy="35" rx="5" ry="10" transform="rotate(30 75 35)"></ellipse>
+      </svg>
+      <svg aria-hidden="true" class="pointer-events-none absolute top-12 right-6 w-24 h-24 text-secondary opacity-[0.15]" viewBox="0 0 100 100" fill="currentColor">
+        <ellipse cx="70" cy="20" rx="6" ry="11" transform="rotate(20 70 20)"></ellipse>
+        <ellipse cx="30" cy="55" rx="5" ry="9" transform="rotate(-40 30 55)"></ellipse>
+      </svg>
+
+      <!-- Celebration Header -->
+      <section class="relative z-10 flex flex-col items-center text-center gap-md pt-md" aria-label="Order confirmation">
+        <div class="w-[88px] h-[88px] rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center shadow-[0_12px_32px_rgba(34,160,107,0.18)]">
+          <span class="material-symbols-outlined text-[44px]" aria-hidden="true">check_circle</span>
+        </div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary text-balance">Order placed successfully!</h1>
+        <p data-design-text-token="body" class="font-body text-body text-text-secondary text-pretty">Your flowers are being hand-tied with care.</p>
+      </section>
+
+      <!-- Order Details Card -->
+      <section class="relative z-10 bg-surface rounded-card border border-border p-lg shadow-[0_8px_24px_rgba(36,87,214,0.08)] flex flex-col gap-md" aria-label="Order summary">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="mono" id="oc-id" class="font-mono text-mono text-text-primary bg-surface-subtle px-sm py-xs rounded-sm">#ORD-2481</span>
+          <span data-design-text-token="caption" class="h-[24px] px-md rounded-full bg-success-container text-on-success-container font-caption text-caption inline-flex items-center">Arriving today, 4–6 PM</span>
+        </div>
+
+        <p id="oc-note" class="hidden font-body text-body text-text-secondary pt-sm border-t border-border">Your order is confirmed — track it any time from My Orders.</p>
+
+        <div class="pt-sm border-t border-border flex items-baseline justify-between" id="oc-total-row">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-text-primary">Total paid</span>
+          <span data-design-text-token="headline-md" id="oc-total" class="font-headline text-headline-md text-primary tabular-nums">₹0</span>
+        </div>
+
+        <!-- 3-Dot Timeline Preview -->
+        <div class="pt-md border-t border-border grid grid-cols-3 items-start text-center gap-xs">
+          <div class="flex flex-col items-center gap-xs">
+            <span class="w-6 h-6 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+            </span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-success-container">Order placed</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs">
+            <span class="w-6 h-6 rounded-full bg-primary-container text-primary inline-flex items-center justify-center animate-pulse">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+            </span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-primary">Being prepared</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs">
+            <span class="w-6 h-6 rounded-full bg-surface-subtle text-text-secondary inline-flex items-center justify-center">
+              <span class="w-2 h-2 rounded-full bg-text-secondary/40"></span>
+            </span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Out for delivery</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <section class="relative z-10 flex flex-col gap-md text-center" aria-label="Next actions">
+        <a href="orders.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full h-[48px] rounded-button bg-primary text-on-primary font-body text-body-bold inline-flex items-center justify-center shadow-[0_8px_24px_rgba(36,87,214,0.2)] press">
+          <span data-design-text-token="body-bold">View My Orders</span>
+        </a>
+
+        <a href="https://wa.me/919842741209" target="_blank" rel="noopener" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full h-[48px] rounded-button bg-surface text-primary border-[1.5px] border-primary font-body text-body-bold inline-flex items-center justify-center gap-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+          <span data-design-text-token="body-bold">WhatsApp us</span>
+        </a>
+
+        <a href="shop.html" data-design-text-token="label" class="py-sm font-label text-label text-primary">Continue Shopping</a>
+
+        <p data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Freshness guaranteed or full refund.</p>
+      </section>
+
+    </main>
+  </div>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  initNav('orders');
+
+  var order = null;
+  var raw = localStorage.getItem('cfs_last_order');
+  if (raw) {
+    try { order = JSON.parse(raw); } catch (e) { order = null; }
+  }
+
+  var idChip = document.getElementById('oc-id');
+  var totalRow = document.getElementById('oc-total-row');
+  var note = document.getElementById('oc-note');
+
+  if (order && order.id != null && order.id !== '') {
+    idChip.textContent = '#' + order.id;
+    document.getElementById('oc-total').textContent = fmtINR(Number(order.totalAmount) || 0);
+  } else {
+    idChip.classList.add('hidden');
+    totalRow.classList.add('hidden');
+    totalRow.classList.remove('flex');
+    note.classList.remove('hidden');
+  }
+})();
+</script>
+</body></html>

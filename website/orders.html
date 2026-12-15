@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — Chandra Flower Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2457D6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164D',
+        'secondary': '#7952C7',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EADDFF',
+        'on-secondary-container': '#25005A',
+        'accent-orange': '#FF8A35',
+        'on-accent-orange': '#321300',
+        'accent-orange-container': '#FFEDE5',
+        'on-accent-orange-container': '#743500',
+        'background': '#F8F9FF',
+        'on-background': '#20243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#20243A',
+        'surface-subtle': '#F0F0FB',
+        'on-surface-subtle': '#5D6172',
+        'text-primary': '#20243A',
+        'text-secondary': '#5D6172',
+        'border': '#E8EAF3',
+        'outline': '#E8EAF3',
+        'success': '#22A06B',
+        'on-success': '#002112',
+        'success-container': '#E3F6ED',
+        'on-success-container': '#003822',
+        'error': '#E5484D',
+        'on-error': '#3B0005',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#92011A',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#002112',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'button': '14px',
+        'input': '14px',
+        'card': '18px',
+        'sheet': '24px',
+        'nav': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-padding': '16px',
+        'section-gap': '24px',
+        'card-padding': '14px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'caption': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-bold': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'press-scale': '90ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'shimmer': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'press-scale': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'shimmer': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'press-scale': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'shimmer': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .card-3d { box-shadow: 0 12px 28px rgba(36, 87, 214, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
+  </style>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="relative min-h-[1024px] bg-background overflow-x-hidden pb-2xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Desktop Web Navbar (Orders active) -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-border shadow-[0_4px_20px_rgba(36,87,214,0.06)]">
+      <div class="max-w-[1280px] mx-auto px-xl h-[76px] flex items-center justify-between gap-lg">
+        <a href="index.html" class="flex items-center gap-sm shrink-0">
+          <div class="w-[40px] h-[40px] rounded-full bg-gradient-to-br from-primary to-secondary p-xs inline-flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-surface inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">local_florist</span>
+            </div>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary block leading-none">Chandra Flower Shop</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Salem · Same-day blooms</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main web navigation" class="hidden md:flex items-center gap-xl">
+          <a href="index.html" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Home</a>
+          <a href="shop.html" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Shop</a>
+          <a href="index.html#occasions" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Occasions</a>
+          <a href="#orders" data-nav="orders" data-design-text-token="label" class="font-label text-label text-primary">Orders</a>
+          <a href="account.html" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Account</a>
+          <a href="admin.html" id="nav-admin" data-design-text-token="body" class="hidden font-body text-body text-text-secondary hover:text-primary">Admin</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <a href="cart.html" class="h-[40px] px-lg rounded-full bg-primary text-on-primary font-label text-label inline-flex items-center gap-xs shadow-[0_8px_20px_rgba(36,87,214,0.2)]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label">Cart · <span data-cart-count>0</span></span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="orders" class="max-w-[1280px] mx-auto px-xl pt-xl flex flex-col gap-xl">
+      <div class="flex items-center justify-between">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">My Orders &amp; Live Tracking</h1>
+        <div class="p-xs rounded-card bg-surface border border-border inline-flex gap-xs">
+          <button type="button" id="tab-active" class="h-[36px] px-lg rounded-DEFAULT bg-primary text-on-primary font-label text-label">Active</button>
+          <button type="button" id="tab-past" class="h-[36px] px-lg rounded-DEFAULT bg-transparent text-text-secondary font-label text-label">Past</button>
+        </div>
+      </div>
+
+      <div id="orders-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <!-- Loading skeletons -->
+        <article class="lg:col-span-6 bg-surface rounded-sheet border border-border p-xl card-3d flex flex-col gap-lg">
+          <div class="flex items-center justify-between">
+            <div class="skeleton h-6 w-32 rounded-sm"></div>
+            <div class="skeleton h-6 w-24 rounded-full"></div>
+          </div>
+          <div class="skeleton h-5 w-48"></div>
+          <div class="flex flex-col gap-lg pb-lg border-b border-border">
+            <div class="flex items-center gap-lg">
+              <div class="skeleton w-[72px] h-[72px] rounded-card shrink-0"></div>
+              <div class="flex-1">
+                <div class="skeleton h-5 w-2/3 mb-sm"></div>
+                <div class="skeleton h-4 w-1/3"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="skeleton h-5 w-16"></div>
+            <div class="skeleton h-6 w-28"></div>
+          </div>
+        </article>
+        <article class="lg:col-span-6 bg-surface rounded-sheet border border-border p-xl card-3d flex flex-col gap-lg">
+          <div class="flex items-center justify-between">
+            <div class="skeleton h-6 w-32 rounded-sm"></div>
+            <div class="skeleton h-6 w-24 rounded-full"></div>
+          </div>
+          <div class="skeleton h-5 w-48"></div>
+          <div class="flex flex-col gap-lg pb-lg border-b border-border">
+            <div class="flex items-center gap-lg">
+              <div class="skeleton w-[72px] h-[72px] rounded-card shrink-0"></div>
+              <div class="flex-1">
+                <div class="skeleton h-5 w-2/3 mb-sm"></div>
+                <div class="skeleton h-4 w-1/3"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="skeleton h-5 w-16"></div>
+            <div class="skeleton h-6 w-28"></div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+  (function () {
+    if (!requireAuth()) return;
+    initNav('orders');
+
+    if (Store.user && Store.user.role === 'admin') {
+      var adminLink = document.getElementById('nav-admin');
+      if (adminLink) adminLink.classList.remove('hidden');
+    }
+
+    var grid = document.getElementById('orders-grid');
+    var tabActive = document.getElementById('tab-active');
+    var tabPast = document.getElementById('tab-past');
+    var orders = [];
+    var view = 'active';
+
+    var ACTIVE_CLS = 'h-[36px] px-lg rounded-DEFAULT bg-primary text-on-primary font-label text-label';
+    var IDLE_CLS = 'h-[36px] px-lg rounded-DEFAULT bg-transparent text-text-secondary font-label text-label';
+    var STATUSES = ['pending', 'paid', 'shipped', 'delivered', 'cancelled'];
+
+    function normStatus(s) {
+      s = String(s || '').toLowerCase();
+      return STATUSES.indexOf(s) === -1 ? 'pending' : s;
+    }
+
+    function isActive(o) {
+      var s = normStatus(o.status);
+      return s !== 'delivered' && s !== 'cancelled';
+    }
+
+    function badge(s) {
+      var st = normStatus(s);
+      return '<span data-design-text-token="caption" class="h-6 px-md rounded-full font-caption text-caption inline-flex items-center uppercase badge-' + st + '">' + esc(st) + '</span>';
+    }
+
+    function fmtDate(v) {
+      try { return new Date(v).toLocaleString(); } catch (e) { return String(v == null ? '' : v); }
+    }
+
+    function itemRow(it) {
+      var thumb = it.imageUrl
+        ? '<img src="' + esc(it.imageUrl) + '" alt="' + esc(it.productName) + '" onerror="imgFallback(this)" class="w-[72px] h-[72px] rounded-card object-cover shrink-0">'
+        : '<div class="w-[72px] h-[72px] rounded-card bg-surface-subtle shrink-0"></div>';
+      return '<div class="flex items-center gap-lg">' + thumb +
+        '<div>' +
+          '<p data-design-text-token="title-lg" class="font-title text-title-lg text-text-primary">' + esc(it.productName) + '</p>' +
+          '<p data-design-text-token="body" class="font-body text-body text-text-secondary tabular-nums">' + Number(it.quantity || 0) + ' &times; ' + fmtINR(Number(it.price)) + '</p>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function orderCard(o) {
+      var items = (o.items || []).map(itemRow).join('');
+      return '<article class="lg:col-span-6 bg-surface rounded-sheet border border-border p-xl card-3d flex flex-col gap-lg enter">' +
+        '<div class="flex items-center justify-between">' +
+          '<span data-design-text-token="mono" class="font-mono text-mono text-text-primary bg-surface-subtle px-md py-xs rounded-sm">Order #' + esc(o.id) + '</span>' +
+          badge(o.status) +
+        '</div>' +
+        '<p data-design-text-token="caption" class="font-caption text-caption text-text-secondary tabular-nums">' + esc(fmtDate(o.createdAt)) + '</p>' +
+        '<div class="flex flex-col gap-lg pb-lg border-b border-border">' + items + '</div>' +
+        '<div class="flex items-center justify-between">' +
+          '<span data-design-text-token="body-bold" class="font-body text-body-bold text-text-primary">Total</span>' +
+          '<span data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tabular-nums">' + fmtINR(Number(o.totalAmount)) + '</span>' +
+        '</div>' +
+        '<button type="button" data-reorder="' + esc(o.id) + '" class="h-[44px] rounded-button bg-primary-container text-on-primary-container font-label text-label">Order again</button>' +
+      '</article>';
+    }
+
+    function emptyState() {
+      var msg = view === 'active'
+        ? 'You have no active orders right now.'
+        : 'Your past orders will appear here.';
+      return '<div class="lg:col-span-12 bg-surface rounded-sheet border border-border p-xl card-3d flex flex-col items-center gap-lg text-center">' +
+        '<span class="material-symbols-outlined text-[40px] text-primary" aria-hidden="true">local_florist</span>' +
+        '<p data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">' + msg + '</p>' +
+        '<a href="shop.html" class="h-[44px] px-xl rounded-button bg-primary text-on-primary font-label text-label inline-flex items-center">Start Shopping</a>' +
+      '</div>';
+    }
+
+    function errorState(msg) {
+      return '<div class="lg:col-span-12 bg-surface rounded-sheet border border-border p-xl card-3d flex flex-col items-center gap-lg text-center">' +
+        '<p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-error-container">Could not load your orders</p>' +
+        '<p data-design-text-token="body" class="font-body text-body text-text-secondary">' + esc(msg) + '</p>' +
+        '<button type="button" data-retry class="h-[44px] px-xl rounded-button bg-primary text-on-primary font-label text-label">Try again</button>' +
+      '</div>';
+    }
+
+    function visible() {
+      return orders.filter(function (o) {
+        return view === 'active' ? isActive(o) : !isActive(o);
+      });
+    }
+
+    function render() {
+      var list = visible();
+      grid.innerHTML = list.length ? list.map(orderCard).join('') : emptyState();
+    }
+
+    function updateTabs() {
+      tabActive.className = view === 'active' ? ACTIVE_CLS : IDLE_CLS;
+      tabPast.className = view === 'past' ? ACTIVE_CLS : IDLE_CLS;
+    }
+
+    tabActive.addEventListener('click', function () {
+      view = 'active';
+      updateTabs();
+      render();
+    });
+    tabPast.addEventListener('click', function () {
+      view = 'past';
+      updateTabs();
+      render();
+    });
+
+    function reorder(id) {
+      var o = null;
+      for (var i = 0; i < orders.length; i++) {
+        if (String(orders[i].id) === String(id)) { o = orders[i]; break; }
+      }
+      if (!o) return;
+      var added = 0;
+      (o.items || []).forEach(function (it) {
+        if (!it.productId) return;
+        Cart.add({
+          id: it.productId,
+          name: it.productName,
+          price: Number(it.price),
+          image_url: it.imageUrl || '',
+          size_type: ''
+        }, Number(it.quantity) || 1);
+        added++;
+      });
+      if (added) toast('Added to cart');
+      else toast('Nothing to reorder', false);
+    }
+
+    grid.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var re = t.closest('[data-reorder]');
+      if (re) { reorder(re.getAttribute('data-reorder')); return; }
+      var rt = t.closest('[data-retry]');
+      if (rt) load();
+    });
+
+    function skeletonCard() {
+      return '<article class="lg:col-span-6 bg-surface rounded-sheet border border-border p-xl card-3d flex flex-col gap-lg">' +
+        '<div class="flex items-center justify-between"><div class="skeleton h-6 w-32 rounded-sm"></div><div class="skeleton h-6 w-24 rounded-full"></div></div>' +
+        '<div class="skeleton h-5 w-48"></div>' +
+        '<div class="flex flex-col gap-lg pb-lg border-b border-border">' +
+          '<div class="flex items-center gap-lg"><div class="skeleton w-[72px] h-[72px] rounded-card shrink-0"></div>' +
+          '<div class="flex-1"><div class="skeleton h-5 w-2/3 mb-sm"></div><div class="skeleton h-4 w-1/3"></div></div></div>' +
+        '</div>' +
+        '<div class="flex items-center justify-between"><div class="skeleton h-5 w-16"></div><div class="skeleton h-6 w-28"></div></div>' +
+      '</article>';
+    }
+
+    function skeleton() { return skeletonCard() + skeletonCard(); }
+
+    async function load() {
+      if (grid.querySelector('[data-retry]')) grid.innerHTML = skeleton();
+      try {
+        var d = await api('GET', '/orders');
+        orders = (d && d.orders) || [];
+        render();
+      } catch (e) {
+        grid.innerHTML = errorState(e.message);
+        toast(e.message, false);
+      }
+    }
+
+    load();
+  })();
+  </script>
+</body></html>

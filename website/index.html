@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chandra Flower Shop — 3D Web Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2457D6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164D',
+        'secondary': '#7952C7',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EADDFF',
+        'on-secondary-container': '#25005A',
+        'accent-orange': '#FF8A35',
+        'on-accent-orange': '#321300',
+        'accent-orange-container': '#FFEDE5',
+        'on-accent-orange-container': '#743500',
+        'background': '#F8F9FF',
+        'on-background': '#20243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#20243A',
+        'surface-subtle': '#F0F0FB',
+        'on-surface-subtle': '#5D6172',
+        'text-primary': '#20243A',
+        'text-secondary': '#5D6172',
+        'border': '#E8EAF3',
+        'outline': '#E8EAF3',
+        'success': '#22A06B',
+        'on-success': '#002112',
+        'success-container': '#E3F6ED',
+        'on-success-container': '#003822',
+        'error': '#E5484D',
+        'on-error': '#3B0005',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#92011A',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#002112',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'button': '14px',
+        'input': '14px',
+        'card': '18px',
+        'sheet': '24px',
+        'nav': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-padding': '16px',
+        'section-gap': '24px',
+        'card-padding': '14px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'caption': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-bold': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'press-scale': '90ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'shimmer': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'press-scale': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'shimmer': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'press-scale': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'shimmer': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="stylesheet" href="assets/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .material-symbols-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    [hidden] { display: none !important; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotateX(2deg) rotateY(-4deg); }
+      50% { transform: translateY(-10px) rotateX(-2deg) rotateY(4deg); }
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px) translateZ(36px); }
+      50% { transform: translateY(-7px) translateZ(48px); }
+    }
+    @keyframes petalDrift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(8deg); }
+    }
+    .stage-3d {
+      perspective: 1100px;
+    }
+    .hero-card-3d {
+      transform-style: preserve-3d;
+      animation: floatSlow 7s ease-in-out infinite;
+      box-shadow: 0 28px 60px rgba(36, 87, 214, 0.22), 0 8px 20px rgba(36, 87, 214, 0.1), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 180ms ease-out;
+    }
+    .float-badge-3d {
+      animation: floatBadge 5.5s ease-in-out infinite;
+      box-shadow: 0 18px 36px rgba(36, 87, 214, 0.16), 0 4px 10px rgba(36, 87, 214, 0.08), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    .petal-drift {
+      animation: petalDrift 8s ease-in-out infinite;
+    }
+    .card-3d {
+      box-shadow: 0 12px 28px rgba(36, 87, 214, 0.1), 0 3px 8px rgba(36, 87, 214, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .card-3d:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 44px rgba(36, 87, 214, 0.16), 0 6px 14px rgba(36, 87, 214, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .tile-3d {
+      box-shadow: 0 14px 28px rgba(36, 87, 214, 0.1), inset 0 1.5px 0 rgba(255, 255, 255, 0.85), inset 0 -3px 0 rgba(36, 87, 214, 0.08);
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .tile-3d:hover {
+      transform: translateY(-4px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-card-3d, .float-badge-3d, .petal-drift { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="relative min-h-[1024px] bg-background overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Organic Petal Silhouettes (<= 6% opacity) -->
+    <svg aria-hidden="true" class="petal-drift pointer-events-none fixed top-12 right-0 w-96 h-96 text-primary opacity-[0.05] translate-x-24" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M100 10 C140 20, 180 60, 175 110 C170 155, 120 185, 75 170 C35 155, 15 105, 35 60 C50 25, 75 5, 100 10 Z"></path>
+    </svg>
+    <svg aria-hidden="true" class="petal-drift pointer-events-none fixed bottom-0 left-0 w-80 h-80 text-secondary opacity-[0.05] -translate-x-20 translate-y-16" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M90 15 C145 10, 185 55, 170 115 C155 165, 100 190, 55 165 C15 140, 10 80, 40 45 C60 22, 75 17, 90 15 Z"></path>
+    </svg>
+
+    <!-- Sticky Desktop Web Navbar -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-border shadow-[0_4px_20px_rgba(36,87,214,0.06)]">
+      <div class="max-w-[1280px] mx-auto px-xl h-[76px] flex items-center justify-between gap-lg">
+        <!-- Brand -->
+        <a href="index.html" class="flex items-center gap-sm shrink-0">
+          <div class="w-[40px] h-[40px] rounded-full bg-gradient-to-br from-primary to-secondary p-xs inline-flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-surface inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">local_florist</span>
+            </div>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary block leading-none">Chandra Flower Shop</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Salem · Same-day blooms</span>
+          </div>
+        </a>
+
+        <!-- Center Navigation -->
+        <nav aria-label="Main web navigation" class="hidden md:flex items-center gap-xl">
+          <a href="index.html" data-nav="home" data-design-text-token="label" class="font-label text-label text-primary">Home</a>
+          <a href="shop.html" data-nav="shop" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Shop</a>
+          <a href="index.html#occasions" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Occasions</a>
+          <a href="orders.html" data-nav="orders" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Orders</a>
+          <a href="account.html" data-nav="account" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Account</a>
+          <a href="admin.html" data-nav="admin" data-admin-link data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary" hidden>Admin</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-sm shrink-0">
+          <span data-auth-slot class="font-label text-label"></span>
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="h-[40px] px-md rounded-full bg-surface-subtle border border-border text-text-primary font-label text-label inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label">Salem</span>
+            <span class="material-symbols-outlined text-[16px] text-text-secondary" aria-hidden="true">expand_more</span>
+          </button>
+
+          <a href="cart.html" class="h-[40px] px-lg rounded-full bg-primary text-on-primary font-label text-label inline-flex items-center gap-xs shadow-[0_8px_20px_rgba(36,87,214,0.2)]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span id="web-cart-count" data-design-text-token="label">Cart · <span data-cart-count>0</span></span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="relative z-10">
+
+      <!-- 1. Full-Screen 3D Animated Hero Section -->
+      <section class="max-w-[1280px] mx-auto px-xl py-2xl min-h-[640px] grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center" aria-label="3D Floral Showcase">
+        <!-- Left Copy & Search -->
+        <div class="lg:col-span-6 flex flex-col gap-lg">
+          <div class="self-start h-[32px] px-md rounded-full bg-primary-container text-on-primary-container font-label text-label inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">eco</span>
+            <span data-design-text-token="label">Good morning, Priya · Fresh in Salem</span>
+          </div>
+
+          <h1 data-design-text-token="display" class="font-display text-display text-text-primary text-balance">
+            Fresh flowers for every beautiful moment
+          </h1>
+
+          <p data-design-text-token="body" class="font-body text-body text-text-secondary max-w-prose text-pretty">
+            <strong class="text-text-primary">Every Flower Tells a Beautiful Story.</strong> Garlands, bouquets &amp; loose pooja flowers hand-tied at 5 AM and delivered same day across Salem.
+          </p>
+
+          <!-- Search Field -->
+          <form role="search" class="w-full max-w-[520px] h-[52px] px-md rounded-input bg-surface border border-border shadow-[0_12px_28px_rgba(36,87,214,0.08)] flex items-center gap-sm focus-within:border-primary">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search roses, garlands, bouquets" placeholder="Search roses, garlands, bouquets…" class="w-full bg-transparent border-0 p-0 font-body text-body text-text-primary placeholder:text-text-secondary focus:ring-0">
+            <button type="submit" class="h-[36px] px-lg rounded-button bg-primary text-on-primary font-label text-label shrink-0">Search</button>
+          </form>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-wrap items-center gap-md pt-xs">
+            <a href="shop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="h-[48px] px-xl rounded-button bg-gradient-to-r from-primary to-secondary text-on-primary font-body text-body-bold inline-flex items-center gap-sm shadow-[0_12px_28px_rgba(36,87,214,0.24)] transition-transform duration-press-scale active:scale-[0.98]">
+              <span data-design-text-token="body-bold">Explore Salem Blooms</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="shop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="h-[48px] px-xl rounded-button bg-surface text-primary border-[1.5px] border-primary font-body text-body-bold inline-flex items-center justify-center">
+              <span data-design-text-token="body-bold">Small, Big &amp; Bulk Tiers</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D Perspective Stage -->
+        <div class="lg:col-span-6 stage-3d relative flex items-center justify-center py-lg">
+          <div id="hero-3d-card" class="hero-card-3d relative w-full max-w-[460px] rounded-sheet bg-surface p-md border border-border">
+            <div class="relative aspect-[4/5] w-full rounded-card overflow-hidden bg-surface-subtle">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUuafouL0dmklpJNHq9RNb40_v-ptgSqCaVXl4Hy1mRb74PGphIECY2NazDzK_HdLv6Z2uZq-P0VW2ESi1jVeCoSeqL_Dl9UDy5Lh2ouVZRrh8LGCGIu90yBTS2v7lFql6n0V4QJcnn25HyWzmD-9BpJ1SvrKkqzosiTKqezWoE5bH1ORW8zcF1FRU_6L6sjEOSMVfuzRAvuaC0BCA0gEioELF8aDlBt0vLUeGlJXvZw6e_kQ9Dzvo87ED1pcD_w" alt="Hand-tied South Indian wedding flower garlands" onerror="imgFallback(this)" class="w-full h-full object-cover">
+              <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-on-primary-container/85 to-transparent" aria-hidden="true"></div>
+              <div class="absolute bottom-lg left-lg right-lg flex items-end justify-between gap-sm">
+                <div>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-primary/90">Salem Morning Harvest</span>
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">Royal Rose &amp; Jasmine Garland</p>
+                </div>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary tabular-nums shrink-0">₹349</span>
+              </div>
+            </div>
+
+            <!-- Floating 3D Offer Badge (Top Left) -->
+            <div class="float-badge-3d hidden sm:flex absolute -top-lg -left-xl rounded-card bg-accent-orange-container border border-accent-orange/30 p-md items-center gap-sm max-w-[230px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrASAsc3tAWappzEp_wZ4a4TXo7v8ED6S1AD4R_dq6VSq7GZvaISaxupOU8SQL8Nf1RO9UUCXXwXhbIoieUMXkjzvJifisVe0LJgZ8cGcPrqWoAlDiz8GstaXzQNsNAKlvH7yFW6PjpKahOhAU7lpE9IJKOZRbzT_G37Ha0O0bfLmQWIE-AeTaA4kaPhlUZERSMVHRaXLD1JHBNEzpxULRAVGESiN0yUiXQOV88V9a2Z45BfsaQjRrhXMr_8BkQndW0V" alt="Marigold garland offer" onerror="imgFallback(this)" class="w-[48px] h-[48px] rounded-sm object-cover shrink-0">
+              <div>
+                <p data-design-text-token="label" class="font-label text-label text-on-accent-orange-container">Festival Fresh</p>
+                <p data-design-text-token="caption" class="font-caption text-caption text-on-accent-orange-container">20% off wedding garlands</p>
+              </div>
+            </div>
+
+            <!-- Floating 3D Freshness Badge (Middle Right) -->
+            <div class="float-badge-3d hidden sm:flex absolute top-24 -right-xl rounded-card bg-surface border border-border px-lg py-md items-center gap-sm">
+              <span class="w-[36px] h-[36px] rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+              </span>
+              <div>
+                <p data-design-text-token="label" class="font-label text-label text-text-primary">Same-day delivery</p>
+                <p data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Picked 5 AM · 100% quality</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Size for Every Occasion (3D Extruded Tiles) -->
+      <section id="occasions" class="max-w-[1280px] mx-auto px-xl py-xl flex flex-col gap-lg" aria-labelledby="web-occasion-heading">
+        <div class="flex items-baseline justify-between">
+          <h2 id="web-occasion-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">Size for every occasion</h2>
+          <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Tailored quantities for Salem homes &amp; events</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <a href="#catalog" class="tile-3d p-xl rounded-card bg-primary-container/65 border border-primary/15 flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-[48px] h-[48px] rounded-card bg-surface text-primary inline-flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">spa</span>
+              </span>
+              <div>
+                <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary-container">SMALL</p>
+                <p data-design-text-token="body" class="font-body text-body text-text-secondary">Daily pooja &amp; home altars</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="#catalog" class="tile-3d p-xl rounded-card bg-secondary-container/75 border border-secondary/15 flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-[48px] h-[48px] rounded-card bg-surface text-secondary inline-flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">celebration</span>
+              </span>
+              <div>
+                <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-secondary-container">BIG</p>
+                <p data-design-text-token="body" class="font-body text-body text-text-secondary">Functions, weddings &amp; gifting</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="#catalog" class="tile-3d p-xl rounded-card bg-accent-orange-container/85 border border-accent-orange/25 flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-[48px] h-[48px] rounded-card bg-surface text-on-accent-orange-container inline-flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">inventory_2</span>
+              </span>
+              <div>
+                <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-accent-orange-container">BULK</p>
+                <p data-design-text-token="body" class="font-body text-body text-text-secondary">Wholesale · min 5 kg savings</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-on-accent-orange-container" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+      <!-- 3. Fresh Picks for Salem (4-Column 3D Product Grid) -->
+      <section id="catalog" class="max-w-[1280px] mx-auto px-xl py-xl flex flex-col gap-lg" aria-labelledby="web-catalog-heading">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div>
+            <h2 id="web-catalog-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">Fresh picks for Salem</h2>
+            <p data-design-text-token="body" class="font-body text-body text-text-secondary">City-filtered blooms available for today&#39;s 4–6 PM delivery slot</p>
+          </div>
+
+          <div id="home-cats" class="flex flex-wrap items-center gap-sm" aria-label="Product categories">
+            <span class="skeleton h-[36px] w-20 rounded-full"></span>
+            <span class="skeleton h-[36px] w-28 rounded-full"></span>
+            <span class="skeleton h-[36px] w-24 rounded-full"></span>
+          </div>
+        </div>
+
+        <div id="home-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+          <div class="card-3d h-full bg-surface rounded-card border border-border overflow-hidden"><div class="skeleton aspect-[4/5] w-full"></div><div class="p-lg flex flex-col gap-sm"><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-6 w-1/3"></div><div class="skeleton h-10 w-full mt-md"></div></div></div>
+          <div class="card-3d h-full bg-surface rounded-card border border-border overflow-hidden"><div class="skeleton aspect-[4/5] w-full"></div><div class="p-lg flex flex-col gap-sm"><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-6 w-1/3"></div><div class="skeleton h-10 w-full mt-md"></div></div></div>
+          <div class="card-3d h-full bg-surface rounded-card border border-border overflow-hidden"><div class="skeleton aspect-[4/5] w-full"></div><div class="p-lg flex flex-col gap-sm"><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-6 w-1/3"></div><div class="skeleton h-10 w-full mt-md"></div></div></div>
+          <div class="card-3d h-full bg-surface rounded-card border border-border overflow-hidden"><div class="skeleton aspect-[4/5] w-full"></div><div class="p-lg flex flex-col gap-sm"><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-6 w-1/3"></div><div class="skeleton h-10 w-full mt-md"></div></div></div>
+        </div>
+      </section>
+
+      <!-- 4. Trust Strip -->
+      <section class="max-w-[1280px] mx-auto px-xl pb-2xl" aria-label="Freshness guarantees">
+        <div class="card-3d rounded-card bg-surface border border-border p-xl grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <div class="flex items-center gap-md">
+            <span class="w-[44px] h-[44px] rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_shipping</span>
+            </span>
+            <div>
+              <p data-design-text-token="body-bold" class="font-body text-body-bold text-text-primary">Same-day delivery</p>
+              <p data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Morning &amp; evening slots across Salem</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-md">
+            <span class="w-[44px] h-[44px] rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+            </span>
+            <div>
+              <p data-design-text-token="body-bold" class="font-body text-body-bold text-text-primary">Farm-fresh guarantee</p>
+              <p data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Picked at 5 AM by family-owned farms</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-md">
+            <span class="w-[44px] h-[44px] rounded-full bg-secondary-container text-on-secondary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified</span>
+            </span>
+            <div>
+              <p data-design-text-token="body-bold" class="font-body text-body-bold text-text-primary">100% quality</p>
+              <p data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Freshness guaranteed or full refund</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- WhatsApp Floating Action Button -->
+    <button type="button" aria-label="Chat on WhatsApp" class="fixed bottom-xl right-xl z-40 w-[56px] h-[56px] rounded-full bg-whatsapp text-on-whatsapp inline-flex items-center justify-center shadow-[0_12px_28px_rgba(37,211,102,0.34)] transition-transform duration-press-scale hover:scale-105 active:scale-95">
+      <span class="material-symbols-outlined text-[26px]" aria-hidden="true">chat</span>
+    </button>
+
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      if (!requireAuth()) return;
+      initNav('home');
+
+      if (Store.user && Store.user.role === 'admin') {
+        document.querySelectorAll('[data-admin-link]').forEach(function (el) { el.hidden = false; });
+      }
+
+      var grid = document.getElementById('home-grid');
+      var catsEl = document.getElementById('home-cats');
+      var products = [];
+
+      var CAT_ACTIVE = 'web-cat h-[36px] px-lg rounded-full bg-primary text-on-primary font-label text-label inline-flex items-center';
+      var CAT_IDLE = 'web-cat h-[36px] px-lg rounded-full bg-surface text-text-primary border border-border font-label text-label inline-flex items-center';
+
+      function sizeChipClass(sz) {
+        if (sz === 'BIG') return 'chip-big';
+        if (sz === 'BULK') return 'chip-bulk';
+        return 'chip-small';
+      }
+
+      function hintFor(stock) {
+        if (stock <= 0) return { text: 'Out of stock', cls: 'text-on-error-container' };
+        if (stock <= 5) return { text: 'Only ' + stock + ' left', cls: 'text-on-accent-orange-container' };
+        return { text: 'In stock', cls: 'text-on-success-container' };
+      }
+
+      function cardHTML(p) {
+        var stock = Number(p.stock || 0);
+        var sold = stock <= 0;
+        var h = hintFor(stock);
+        var size = String(p.size_type || '').toUpperCase();
+        var out = '';
+        out += '<article class="relative card-3d h-full bg-surface rounded-card border border-border overflow-hidden flex flex-col justify-between">';
+        if (!sold) {
+          out += '<a href="product.html?id=' + encodeURIComponent(p.id) + '" class="absolute inset-0 z-[1]" aria-label="View ' + esc(p.name) + '"></a>';
+        }
+        out += '<div class="relative aspect-[4/5] w-full overflow-hidden bg-surface-subtle">';
+        out += '<img src="' + esc(p.image_url || '') + '" alt="' + esc(p.name) + '" onerror="imgFallback(this)" class="w-full h-full object-cover">';
+        out += '<span class="absolute bottom-sm left-sm h-6 px-sm rounded-full font-caption text-caption inline-flex items-center ' + sizeChipClass(size) + '">' + esc(size) + '</span>';
+        out += '</div>';
+        out += '<div class="p-lg flex flex-col gap-xs flex-1 justify-between">';
+        out += '<div>';
+        out += '<h3 class="font-body text-body-bold ' + (sold ? 'text-text-secondary' : 'text-text-primary') + '">' + esc(p.name) + '</h3>';
+        out += '<p class="font-headline text-headline-md tabular-nums mt-xs ' + (sold ? 'text-text-secondary' : 'text-primary') + '">' + fmtINR(Number(p.price)) + '</p>';
+        out += '<p class="font-caption text-caption mt-xs ' + h.cls + '">' + h.text + '</p>';
+        out += '</div>';
+        if (sold) {
+          out += '<button type="button" disabled class="mt-md w-full h-[40px] rounded-button bg-surface-subtle text-text-secondary font-label text-label cursor-not-allowed">Sold out</button>';
+        } else {
+          out += '<button type="button" data-add="' + esc(String(p.id)) + '" class="relative z-[2] mt-md w-full h-[40px] rounded-button bg-primary text-on-primary font-label text-label inline-flex items-center justify-center">+ Add to Cart</button>';
+        }
+        out += '</div>';
+        out += '</article>';
+        return out;
+      }
+
+      function messageCard(icon, title, body, cta) {
+        return '<div class="col-span-full bg-surface rounded-card border border-border p-2xl card-3d flex flex-col items-center gap-md text-center">' +
+          '<span class="material-symbols-outlined text-[40px] text-text-secondary" aria-hidden="true">' + icon + '</span>' +
+          '<p class="font-headline text-headline-md text-text-primary">' + esc(title) + '</p>' +
+          '<p class="font-body text-body text-text-secondary max-w-prose">' + esc(body) + '</p>' +
+          cta +
+          '</div>';
+      }
+
+      function renderGrid(list) {
+        if (!list.length) {
+          grid.innerHTML = messageCard(
+            'local_florist',
+            'No flowers available right now',
+            'Fresh blooms are being restocked — open the shop to browse everything in season for Salem.',
+            '<a href="shop.html" class="mt-sm h-[40px] px-lg rounded-button bg-primary text-on-primary font-label text-label inline-flex items-center">Visit the Shop</a>'
+          );
+          return;
+        }
+        grid.innerHTML = list.map(cardHTML).join('');
+      }
+
+      function renderCats(cats) {
+        var html = '<a href="shop.html" class="' + CAT_ACTIVE + '">All</a>';
+        cats.forEach(function (c) {
+          html += '<a href="shop.html?category=' + encodeURIComponent(c.category) + '" class="' + CAT_IDLE + '">' + esc(c.category) + '</a>';
+        });
+        catsEl.innerHTML = html;
+      }
+
+      grid.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-add]');
+        if (!btn) return;
+        e.preventDefault();
+        var id = btn.getAttribute('data-add');
+        var p = null;
+        for (var i = 0; i < products.length; i++) {
+          if (String(products[i].id) === id) { p = products[i]; break; }
+        }
+        if (!p) return;
+        Cart.add(p);
+        toast('Added to cart');
+        btn.textContent = 'Added ✓';
+        btn.classList.remove('bg-primary', 'text-on-primary');
+        btn.classList.add('bg-success-container', 'text-on-success-container');
+        setTimeout(function () {
+          btn.textContent = '+ Add to Cart';
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('bg-success-container', 'text-on-success-container');
+        }, 1400);
+      });
+
+      var searchForm = document.querySelector('form[role="search"]');
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          location.href = 'shop.html';
+        });
+      }
+
+      async function loadProducts() {
+        try {
+          var d = await api('GET', '/products');
+          products = d.products || [];
+          renderGrid(products.slice(0, 8));
+        } catch (e) {
+          grid.innerHTML = messageCard(
+            'error_outline',
+            'Could not load fresh picks',
+            e.message,
+            '<button type="button" id="home-retry" class="mt-sm h-[40px] px-lg rounded-button bg-primary text-on-primary font-label text-label">Try again</button>'
+          );
+          toast(e.message, false);
+        }
+      }
+
+      async function loadCats() {
+        try {
+          var d = await api('GET', '/products/categories');
+          renderCats(d.categories || []);
+        } catch (e) {
+          catsEl.innerHTML = '';
+          toast(e.message, false);
+        }
+      }
+
+      grid.addEventListener('click', function (e) {
+        if (e.target.closest('#home-retry')) loadProducts();
+      });
+
+      loadProducts();
+      loadCats();
+
+      // Interactive 3D mouse-tracking tilt on the hero floral stage
+      var heroCard = document.getElementById('hero-3d-card');
+      if (heroCard && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        heroCard.addEventListener('mousemove', function (e) {
+          var rect = heroCard.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          heroCard.style.animation = 'none';
+          heroCard.style.transform = 'rotateY(' + (x * 14) + 'deg) rotateX(' + (-y * 14) + 'deg)';
+        });
+        heroCard.addEventListener('mouseleave', function () {
+          heroCard.style.animation = '';
+          heroCard.style.transform = '';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

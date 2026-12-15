@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account — Chandra Flower Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2457D6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164D',
+        'secondary': '#7952C7',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EADDFF',
+        'on-secondary-container': '#25005A',
+        'accent-orange': '#FF8A35',
+        'on-accent-orange': '#321300',
+        'accent-orange-container': '#FFEDE5',
+        'on-accent-orange-container': '#743500',
+        'background': '#F8F9FF',
+        'on-background': '#20243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#20243A',
+        'surface-subtle': '#F0F0FB',
+        'on-surface-subtle': '#5D6172',
+        'text-primary': '#20243A',
+        'text-secondary': '#5D6172',
+        'border': '#E8EAF3',
+        'outline': '#E8EAF3',
+        'success': '#22A06B',
+        'on-success': '#002112',
+        'success-container': '#E3F6ED',
+        'on-success-container': '#003822',
+        'error': '#E5484D',
+        'on-error': '#3B0005',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#92011A',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#002112',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'button': '14px',
+        'input': '14px',
+        'card': '18px',
+        'sheet': '24px',
+        'nav': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-padding': '16px',
+        'section-gap': '24px',
+        'card-padding': '14px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'caption': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-bold': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'press-scale': '90ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'shimmer': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'press-scale': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'shimmer': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'press-scale': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'shimmer': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .card-3d { box-shadow: 0 12px 28px rgba(36, 87, 214, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
+  </style>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="relative min-h-[1024px] bg-background overflow-x-hidden pb-2xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Desktop Web Navbar (Account active) -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-border shadow-[0_4px_20px_rgba(36,87,214,0.06)]">
+      <div class="max-w-[1280px] mx-auto px-xl h-[76px] flex items-center justify-between gap-lg">
+        <a href="index.html" class="flex items-center gap-sm shrink-0">
+          <div class="w-[40px] h-[40px] rounded-full bg-gradient-to-br from-primary to-secondary p-xs inline-flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-surface inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">local_florist</span>
+            </div>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary block leading-none">Chandra Flower Shop</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Salem · Same-day blooms</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main web navigation" class="hidden md:flex items-center gap-xl">
+          <a href="index.html" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Home</a>
+          <a href="shop.html" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Shop</a>
+          <a href="index.html#occasions" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Occasions</a>
+          <a href="orders.html" data-nav="orders" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Orders</a>
+          <a href="#account" data-nav="account" data-design-text-token="label" class="font-label text-label text-primary">Account</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <a href="admin.html" id="nav-admin" class="hidden h-[40px] px-md rounded-full bg-surface-subtle border border-border text-text-primary font-label text-label inline-flex items-center">Admin View</a>
+          <a href="cart.html" class="h-[40px] px-lg rounded-full bg-primary text-on-primary font-label text-label inline-flex items-center gap-xs shadow-[0_8px_20px_rgba(36,87,214,0.2)]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label">Cart · <span data-cart-count>0</span></span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="account" class="max-w-[1280px] mx-auto px-xl pt-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+      <!-- Left Gradient Profile Card -->
+      <aside class="lg:col-span-4 rounded-sheet bg-gradient-to-br from-primary to-secondary text-on-primary p-xl shadow-[0_16px_36px_rgba(36,87,214,0.22)] flex flex-col gap-xl">
+        <div class="flex items-center gap-md">
+          <div class="w-[64px] h-[64px] rounded-full bg-surface text-primary flex items-center justify-center shrink-0 shadow-sm">
+            <span id="pf-initials" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">—</span>
+          </div>
+          <div>
+            <h1 id="pf-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">—</h1>
+            <p id="pf-email" data-design-text-token="caption" class="font-caption text-caption text-on-primary/85">—</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-on-primary mt-xs inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">location_on</span> <span id="pf-location">—</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-lg border-t border-surface/20 grid grid-cols-3 divide-x divide-surface/20 text-center">
+          <div>
+            <p id="stat-orders" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary tabular-nums">—</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-on-primary/85">Orders</p>
+          </div>
+          <div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary tabular-nums">3</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-on-primary/85">Favourites</p>
+          </div>
+          <div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary tabular-nums">₹8.4k</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-on-primary/85">Saved</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Settings Grid -->
+      <section class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-lg" aria-label="Account settings">
+        <div class="bg-surface rounded-card border border-border divide-y divide-border card-3d overflow-hidden">
+          <a href="#profile-form" class="min-h-[56px] px-lg flex items-center justify-between hover:bg-surface-subtle/50">
+            <span data-design-text-token="body" class="font-body text-body text-text-primary">Profile details</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="#addresses" class="min-h-[56px] px-lg flex items-center justify-between hover:bg-surface-subtle/50">
+            <span data-design-text-token="body" class="font-body text-body text-text-primary">Saved addresses (2)</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="#payments" class="min-h-[56px] px-lg flex items-center justify-between hover:bg-surface-subtle/50">
+            <span data-design-text-token="body" class="font-body text-body text-text-primary">Payment methods</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">chevron_right</span>
+          </a>
+          <div class="min-h-[56px] px-lg flex items-center justify-between">
+            <span data-design-text-token="body" class="font-body text-body text-text-primary">Notifications</span>
+            <span data-design-text-token="caption" class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-caption text-caption">On</span>
+          </div>
+          <a href="#favourites" class="min-h-[56px] px-lg flex items-center justify-between hover:bg-surface-subtle/50">
+            <span data-design-text-token="body" class="font-body text-body text-text-primary">Favourites</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+
+        <div class="bg-surface rounded-card border border-border divide-y divide-border card-3d overflow-hidden">
+          <a href="#whatsapp" class="min-h-[56px] px-lg flex items-center justify-between hover:bg-surface-subtle/50">
+            <span data-design-text-token="body" class="font-body text-body text-text-primary">Contact support (WhatsApp)</span>
+            <span class="material-symbols-outlined text-[20px] text-on-success-container" aria-hidden="true">chat</span>
+          </a>
+          <a href="#faq" class="min-h-[56px] px-lg flex items-center justify-between hover:bg-surface-subtle/50">
+            <span data-design-text-token="body" class="font-body text-body text-text-primary">FAQ</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="#about" class="min-h-[56px] px-lg flex items-center justify-between hover:bg-surface-subtle/50">
+            <span data-design-text-token="body" class="font-body text-body text-text-primary">About Chandra Flower Shop</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="#rate" class="min-h-[56px] px-lg flex items-center justify-between hover:bg-surface-subtle/50">
+            <span data-design-text-token="body" class="font-body text-body text-text-primary">Rate the app</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">chevron_right</span>
+          </a>
+          <button type="button" id="logout-btn" class="w-full min-h-[56px] px-lg flex items-center justify-between hover:bg-error-container/40">
+            <span data-design-text-token="body-bold" class="font-body text-body-bold text-on-error-container">Log out</span>
+            <span class="material-symbols-outlined text-[20px] text-on-error-container" aria-hidden="true">logout</span>
+          </button>
+        </div>
+
+        <!-- Profile details form -->
+        <div id="profile-form" class="md:col-span-2 bg-surface rounded-card border border-border p-xl card-3d flex flex-col gap-lg">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Profile details</h2>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Name &amp; delivery location</span>
+          </div>
+          <form id="profile-frm" class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label" class="font-label text-label text-text-secondary">Full name</span>
+              <input id="pf-input-name" name="name" type="text" required placeholder="Your name"
+                class="h-[44px] px-md rounded-input bg-surface border border-border font-body text-body text-text-primary outline-none focus:border-primary">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label" class="font-label text-label text-text-secondary">Email</span>
+              <input id="pf-input-email" name="email" type="email" readonly placeholder="you@email.com"
+                class="h-[44px] px-md rounded-input bg-surface-subtle border border-border font-body text-body text-text-secondary outline-none cursor-not-allowed">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label" class="font-label text-label text-text-secondary">Phone</span>
+              <input id="pf-input-phone" name="phone" type="tel" readonly placeholder="Not set"
+                class="h-[44px] px-md rounded-input bg-surface-subtle border border-border font-body text-body text-text-secondary outline-none cursor-not-allowed">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label" class="font-label text-label text-text-secondary">Location</span>
+              <select id="pf-input-location" name="location"
+                class="h-[44px] px-md rounded-input bg-surface border border-border font-body text-body text-text-primary outline-none focus:border-primary">
+                <option value="salem">salem</option>
+                <option value="bangalore">bangalore</option>
+                <option value="chennai">chennai</option>
+              </select>
+            </label>
+            <div class="md:col-span-2 flex items-center gap-md">
+              <button type="submit" class="h-[44px] px-xl rounded-button bg-primary text-on-primary font-label text-label">Save Profile</button>
+              <span id="profile-msg" data-design-text-token="caption" class="font-caption text-caption text-text-secondary"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Change password -->
+        <div class="bg-surface rounded-card border border-border p-xl card-3d flex flex-col gap-lg">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Change password</h2>
+          <form id="password-frm" class="flex flex-col gap-md">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label" class="font-label text-label text-text-secondary">Current password</span>
+              <input id="pw-old" type="password" required autocomplete="current-password"
+                class="h-[44px] px-md rounded-input bg-surface border border-border font-body text-body text-text-primary outline-none focus:border-primary">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label" class="font-label text-label text-text-secondary">New password</span>
+              <input id="pw-new" type="password" required autocomplete="new-password"
+                class="h-[44px] px-md rounded-input bg-surface border border-border font-body text-body text-text-primary outline-none focus:border-primary">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label" class="font-label text-label text-text-secondary">Confirm new password</span>
+              <input id="pw-confirm" type="password" required autocomplete="new-password"
+                class="h-[44px] px-md rounded-input bg-surface border border-border font-body text-body text-text-primary outline-none focus:border-primary">
+            </label>
+            <button type="submit" class="h-[44px] px-xl rounded-button bg-primary text-on-primary font-label text-label self-start">Update password</button>
+          </form>
+        </div>
+
+        <!-- Quick links -->
+        <div class="bg-surface rounded-card border border-border divide-y divide-border card-3d overflow-hidden">
+          <a href="orders.html" class="min-h-[56px] px-lg flex items-center justify-between hover:bg-surface-subtle/50">
+            <span class="font-body text-body text-text-primary">My Orders</span>
+            <span class="inline-flex items-center gap-sm">
+              <span id="orders-count" data-design-text-token="caption" class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-caption text-caption">0</span>
+              <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">chevron_right</span>
+            </span>
+          </a>
+          <a href="admin.html" id="nav-admin-card" class="hidden min-h-[56px] px-lg flex items-center justify-between hover:bg-surface-subtle/50">
+            <span class="font-body text-body text-text-primary">Admin Dashboard</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="cart.html" class="min-h-[56px] px-lg flex items-center justify-between hover:bg-surface-subtle/50">
+            <span class="font-body text-body text-text-primary">My Cart</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+  (function () {
+    if (!requireAuth()) return;
+    initNav('account');
+
+    if (Store.user && Store.user.role === 'admin') {
+      var a1 = document.getElementById('nav-admin');
+      var a2 = document.getElementById('nav-admin-card');
+      if (a1) a1.classList.remove('hidden');
+      if (a2) a2.classList.remove('hidden');
+    }
+
+    function val(id) { return document.getElementById(id).value; }
+
+    function initials(name) {
+      var parts = String(name || '').trim().split(/\s+/);
+      var s = '';
+      if (parts[0]) s += parts[0].charAt(0);
+      if (parts[1]) s += parts[1].charAt(0);
+      if (!s) return 'CFS';
+      return s.toUpperCase();
+    }
+
+    function ensureLocationOption(sel, loc) {
+      var exists = false;
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === loc) { exists = true; break; }
+      }
+      if (!exists) {
+        var opt = document.createElement('option');
+        opt.value = loc;
+        opt.textContent = loc;
+        sel.appendChild(opt);
+      }
+      sel.value = loc;
+    }
+
+    function fill(user) {
+      if (!user) return;
+      var name = user.name || '';
+      document.getElementById('pf-name').textContent = name;
+      document.getElementById('pf-email').textContent = user.email || '';
+      document.getElementById('pf-location').textContent = user.location || 'salem';
+      document.getElementById('pf-initials').textContent = initials(name);
+      document.getElementById('pf-input-name').value = name;
+      document.getElementById('pf-input-email').value = user.email || '';
+      document.getElementById('pf-input-phone').value = user.phone || '';
+      ensureLocationOption(document.getElementById('pf-input-location'), String(user.location || 'salem'));
+    }
+
+    fill(Store.user);
+
+    (async function loadProfile() {
+      try {
+        var d = await api('GET', '/auth/me');
+        if (d && d.user) {
+          Store.user = Object.assign({}, Store.user, d.user);
+          fill(Store.user);
+        }
+      } catch (e) { /* fall back to stored user */ }
+      try {
+        var o = await api('GET', '/orders');
+        var count = ((o && o.orders) || []).length;
+        document.getElementById('stat-orders').textContent = count;
+        document.getElementById('orders-count').textContent = count;
+      } catch (e) { /* keep placeholders */ }
+    })();
+
+    document.getElementById('profile-frm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var name = val('pf-input-name').trim();
+      var location = val('pf-input-location');
+      if (!name) { toast('Please enter your name', false); return; }
+      try {
+        var d = await api('PUT', '/auth/profile', { name: name, location: location });
+        if (d && d.user) Store.user = Object.assign({}, Store.user, d.user);
+        fill(Store.user);
+        var msg = document.getElementById('profile-msg');
+        msg.textContent = 'Saved just now';
+        toast('Profile updated');
+      } catch (err) {
+        toast(err.message, false);
+      }
+    });
+
+    document.getElementById('password-frm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var oldPassword = val('pw-old');
+      var newPassword = val('pw-new');
+      var confirmPassword = val('pw-confirm');
+      if (!oldPassword || !newPassword || !confirmPassword) {
+        toast('Please fill in all password fields', false);
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        toast('New passwords do not match', false);
+        return;
+      }
+      try {
+        var d = await api('PUT', '/auth/password', { oldPassword: oldPassword, newPassword: newPassword });
+        toast((d && d.message) || 'Password updated');
+        e.target.reset();
+      } catch (err) {
+        toast(err.message, false);
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', function () {
+      logout();
+    });
+  })();
+  </script>
+</body></html>

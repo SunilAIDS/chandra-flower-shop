@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — Chandra Flower Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2457D6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164D',
+        'secondary': '#7952C7',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EADDFF',
+        'on-secondary-container': '#25005A',
+        'accent-orange': '#FF8A35',
+        'on-accent-orange': '#321300',
+        'accent-orange-container': '#FFEDE5',
+        'on-accent-orange-container': '#743500',
+        'background': '#F8F9FF',
+        'on-background': '#20243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#20243A',
+        'surface-subtle': '#F0F0FB',
+        'on-surface-subtle': '#5D6172',
+        'text-primary': '#20243A',
+        'text-secondary': '#5D6172',
+        'border': '#E8EAF3',
+        'outline': '#E8EAF3',
+        'success': '#22A06B',
+        'on-success': '#002112',
+        'success-container': '#E3F6ED',
+        'on-success-container': '#003822',
+        'error': '#E5484D',
+        'on-error': '#3B0005',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#92011A',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#002112',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'button': '14px',
+        'input': '14px',
+        'card': '18px',
+        'sheet': '24px',
+        'nav': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-padding': '16px',
+        'section-gap': '24px',
+        'card-padding': '14px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'caption': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-bold': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'press-scale': '90ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'shimmer': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'press-scale': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'shimmer': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'press-scale': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'shimmer': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .card-3d { box-shadow: 0 16px 36px rgba(36, 87, 214, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="relative min-h-screen bg-background overflow-x-hidden pb-2xl">
+
+    <!-- Sticky Desktop Web Navbar -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-border shadow-[0_4px_20px_rgba(36,87,214,0.06)]">
+      <div class="max-w-[1280px] mx-auto px-xl h-[76px] flex items-center justify-between gap-lg">
+        <a href="index.html" class="flex items-center gap-sm shrink-0">
+          <div class="w-[40px] h-[40px] rounded-full bg-gradient-to-br from-primary to-secondary p-xs inline-flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-surface inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">local_florist</span>
+            </div>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary block leading-none">Chandra Flower Shop</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Salem · Same-day blooms</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main web navigation" class="hidden md:flex items-center gap-xl">
+          <a href="index.html" data-nav="home" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Home</a>
+          <a href="shop.html" data-nav="shop" data-design-text-token="label" class="font-label text-label text-primary">Shop</a>
+          <a href="index.html#occasions" data-nav="occasions" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Occasions</a>
+          <a href="orders.html" data-nav="orders" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Orders</a>
+          <a href="account.html" data-nav="account" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Account</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button type="button" class="h-[40px] px-md rounded-full bg-surface-subtle border border-border text-text-primary font-label text-label inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label">Salem</span>
+          </button>
+          <a href="cart.html" data-nav="cart" class="h-[40px] px-lg rounded-full bg-primary text-on-primary font-label text-label inline-flex items-center gap-xs shadow-[0_8px_20px_rgba(36,87,214,0.2)]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label">Cart · <span data-cart-count>0</span></span>
+          </a>
+          <span data-auth-slot class="hidden lg:inline font-label text-label"></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1280px] mx-auto px-xl pt-xl flex flex-col gap-2xl">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-text-secondary">
+        <a href="index.html" data-design-text-token="caption" class="font-caption text-caption hover:text-primary">Home</a>
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+        <a href="shop.html" id="pb-category-link" data-design-text-token="caption" class="font-caption text-caption hover:text-primary">Shop</a>
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+        <span data-design-text-token="caption" id="pb-name" class="font-caption text-caption text-text-primary">Loading…</span>
+      </nav>
+
+      <!-- Loading skeleton -->
+      <div id="pd-loading" class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start" aria-label="Loading product">
+        <div class="lg:col-span-6 flex flex-col gap-md">
+          <div class="aspect-[4/5] w-full rounded-sheet skeleton"></div>
+          <div class="grid grid-cols-3 gap-md">
+            <div class="aspect-[4/3] rounded-card skeleton"></div>
+            <div class="aspect-[4/3] rounded-card skeleton"></div>
+            <div class="aspect-[4/3] rounded-card skeleton"></div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 bg-surface rounded-sheet border border-border p-xl card-3d flex flex-col gap-lg">
+          <div class="skeleton h-4 w-52"></div>
+          <div class="skeleton h-9 w-3/4"></div>
+          <div class="skeleton h-9 w-44"></div>
+          <div class="skeleton h-10 w-full"></div>
+          <div class="skeleton h-24 w-full"></div>
+          <div class="skeleton h-12 w-full"></div>
+        </div>
+      </div>
+
+      <!-- Error state -->
+      <div id="pd-error" class="hidden">
+        <div class="bg-surface rounded-sheet border border-border p-2xl card-3d flex flex-col items-center gap-md text-center">
+          <span class="material-symbols-outlined text-[40px] text-error" aria-hidden="true">error</span>
+          <h2 class="font-headline text-headline-md text-text-primary">Couldn’t load this product</h2>
+          <p class="font-body text-body text-text-secondary">Please check your connection and try again.</p>
+          <div class="flex items-center gap-md pt-sm">
+            <button type="button" id="pd-retry" class="btn-primary px-xl press">Retry</button>
+            <a href="shop.html" class="btn-secondary px-xl inline-flex items-center">Back to Shop</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Column Product Hero -->
+      <section id="pd-content" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+        <!-- Left Photo Gallery -->
+        <div class="lg:col-span-6 flex flex-col gap-md">
+          <div class="relative aspect-[4/5] w-full rounded-sheet overflow-hidden bg-surface card-3d border border-border">
+            <img id="pd-img" src="" alt="" onerror="imgFallback(this)" class="w-full h-full object-cover">
+            <span data-design-text-token="label" class="absolute top-lg left-lg h-8 px-md rounded-full bg-accent-orange text-on-accent-orange font-label text-label inline-flex items-center shadow-sm">20% OFF</span>
+          </div>
+          <div class="grid grid-cols-3 gap-md" id="pd-thumbs"></div>
+        </div>
+
+        <!-- Right Purchase Panel -->
+        <div class="lg:col-span-6 bg-surface rounded-sheet border border-border p-xl card-3d flex flex-col gap-lg">
+          <div>
+            <div class="flex items-center gap-sm flex-wrap">
+              <p data-design-text-token="label" id="pd-eyebrow" class="font-label text-label text-primary">Hand-tied same morning · Salem</p>
+              <span id="pd-cat" class="h-6 px-md rounded-full chip-small font-caption text-caption inline-flex items-center">CATEGORY</span>
+            </div>
+            <h1 data-design-text-token="display" id="pd-name" class="font-display text-display text-text-primary mt-xs">Loading…</h1>
+          </div>
+
+          <div class="flex items-baseline gap-md">
+            <span data-design-text-token="display" id="pd-price" class="font-display text-display text-primary tabular-nums">₹0</span>
+            <span data-design-text-token="body" id="pd-mrp" class="font-body text-body text-text-secondary line-through tabular-nums">₹0</span>
+            <span data-design-text-token="caption" id="pd-save" class="h-6 px-md rounded-full bg-accent-orange-container text-on-accent-orange-container font-caption text-caption inline-flex items-center">Save ₹0</span>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label" class="font-label text-label text-text-primary">Select Order Size</span>
+            <div class="flex flex-wrap gap-sm" id="pd-size"></div>
+          </div>
+
+          <!-- Freshness & Stock -->
+          <div class="rounded-card bg-success-container/70 border border-success/20 p-md flex flex-wrap items-center justify-between gap-sm">
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-success-container inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span> Farm fresh
+            </span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-success-container inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span> Same-day delivery
+            </span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-success-container inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span> 100% quality
+            </span>
+          </div>
+
+          <p data-design-text-token="label" id="pd-stock" class="font-label text-label text-on-accent-orange-container">Loading stock…</p>
+
+          <p data-design-text-token="body" id="pd-desc" class="font-body text-body text-text-secondary">Loading description…</p>
+
+          <!-- Quantity + Actions -->
+          <div class="flex items-center gap-md pt-sm flex-wrap">
+            <div class="flex items-center gap-sm h-[48px] px-sm rounded-full bg-surface-subtle border border-border">
+              <button type="button" id="qty-minus" aria-label="Decrease quantity" class="w-9 h-9 rounded-full bg-surface border border-border inline-flex items-center justify-center text-text-primary font-body text-body-bold press">−</button>
+              <span id="qty-val" class="font-body text-body-bold text-text-primary tabular-nums w-6 text-center">1</span>
+              <button type="button" id="qty-plus" aria-label="Increase quantity" class="w-9 h-9 rounded-full bg-surface border border-border inline-flex items-center justify-center text-text-primary font-body text-body-bold press">+</button>
+            </div>
+            <button type="button" id="btn-add" class="flex-1 min-w-[190px] h-[48px] rounded-button bg-primary text-on-primary font-body text-body-bold inline-flex items-center justify-center shadow-[0_8px_24px_rgba(36,87,214,0.2)] press">Add to Cart · ₹0</button>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <button type="button" id="btn-buy" class="flex-1 h-[48px] rounded-button bg-surface border-[1.5px] border-primary text-primary font-body text-body-bold inline-flex items-center justify-center gap-xs press">Buy Now</button>
+            <a href="https://wa.me/919842741209" target="_blank" rel="noopener" class="h-[48px] px-xl rounded-button bg-surface border-[1.5px] border-whatsapp text-on-success-container font-body text-body-bold inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Related products -->
+      <section id="pd-related" class="hidden flex-col gap-lg">
+        <h2 class="font-headline text-headline-lg text-text-primary">You may also like</h2>
+        <div id="pd-related-grid" class="grid grid-cols-2 md:grid-cols-4 gap-lg"></div>
+      </section>
+    </main>
+  </div>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  if (!requireAuth()) return;
+  initNav('product');
+
+  /* Admin link only for admins */
+  var navEl = document.querySelector('nav[aria-label="Main web navigation"]');
+  if (navEl && Store.user && Store.user.role === 'admin') {
+    var adminA = document.createElement('a');
+    adminA.href = 'admin.html';
+    adminA.setAttribute('data-nav', 'admin');
+    adminA.className = 'font-body text-body text-text-secondary hover:text-primary';
+    adminA.textContent = 'Admin';
+    navEl.appendChild(adminA);
+  }
+
+  var id = qs('id');
+  if (!id) {
+    toast('Product not found', false);
+    setTimeout(function () { location.href = 'shop.html'; }, 900);
+    return;
+  }
+
+  var p = null;
+  var qty = 1;
+  var loadingEl = document.getElementById('pd-loading');
+  var contentEl = document.getElementById('pd-content');
+  var errorEl = document.getElementById('pd-error');
+
+  function sizeClass(s) {
+    s = String(s || '').toLowerCase();
+    if (s === 'big') return 'chip-big';
+    if (s === 'bulk') return 'chip-bulk';
+    return 'chip-small';
+  }
+  function sizeLabel(s) {
+    s = String(s || '').toLowerCase();
+    if (s === 'big') return 'BIG';
+    if (s === 'bulk') return 'BULK';
+    return 'SMALL';
+  }
+  function maxQty() {
+    var st = p && Number(p.stock);
+    return Math.max(st > 0 ? st : 1, 1);
+  }
+  function redirectShop() {
+    setTimeout(function () { location.href = 'shop.html'; }, 900);
+  }
+
+  function renderQty() {
+    var price = Number(p.price) || 0;
+    document.getElementById('qty-val').textContent = qty;
+    document.getElementById('btn-add').textContent = 'Add to Cart · ' + fmtINR(price * qty);
+  }
+
+  function setImg(el, src) {
+    if (src) el.src = src;
+    else imgFallback(el);
+  }
+
+  function renderThumbs() {
+    var src = p.image_url || '';
+    var alt = esc(p.name || 'Product');
+    var html = '';
+    for (var i = 0; i < 3; i++) {
+      html += '<img alt="' + alt + ' — view ' + (i + 1) + '" onerror="imgFallback(this)" data-thumb="' + i + '" class="aspect-[4/3] rounded-card object-cover cursor-pointer ' +
+        (i === 0 ? 'border-2 border-primary' : 'border border-border') + '">';
+    }
+    var wrap = document.getElementById('pd-thumbs');
+    wrap.innerHTML = html;
+    wrap.querySelectorAll('img').forEach(function (img) {
+      setImg(img, src);
+      img.addEventListener('click', function () {
+        document.getElementById('pd-img').src = img.src;
+        wrap.querySelectorAll('img').forEach(function (o) {
+          o.className = 'aspect-[4/3] rounded-card object-cover cursor-pointer border border-border';
+        });
+        img.className = 'aspect-[4/3] rounded-card object-cover cursor-pointer border-2 border-primary';
+      });
+    });
+  }
+
+  function render() {
+    var price = Number(p.price) || 0;
+    var stock = Number(p.stock) || 0;
+    var mrp = Math.max(Math.round(price / 0.8), price);
+    var save = mrp - price;
+
+    document.getElementById('pb-category-link').textContent = p.category || 'Shop';
+    document.getElementById('pb-name').textContent = p.name || 'Product';
+
+    var img = document.getElementById('pd-img');
+    img.alt = p.name || 'Product';
+    setImg(img, p.image_url || '');
+
+    document.getElementById('pd-eyebrow').textContent = 'Hand-tied same morning · ' + (p.location || 'Salem');
+    var cat = document.getElementById('pd-cat');
+    cat.textContent = (p.category || 'Flowers').toUpperCase();
+    cat.className = 'h-6 px-md rounded-full ' + sizeClass(p.size_type) + ' font-caption text-caption inline-flex items-center';
+
+    document.getElementById('pd-name').textContent = p.name || 'Product';
+    document.getElementById('pd-price').textContent = fmtINR(price);
+    document.getElementById('pd-mrp').textContent = fmtINR(mrp);
+    document.getElementById('pd-save').textContent = 'Save ' + fmtINR(save);
+
+    document.getElementById('pd-size').innerHTML =
+      '<span class="h-[40px] px-lg rounded-full ' + sizeClass(p.size_type) + ' border border-primary/30 font-label text-label inline-flex items-center">' +
+      sizeLabel(p.size_type) + ' · ' + fmtINR(price) + '</span>';
+
+    var stockEl = document.getElementById('pd-stock');
+    if (stock <= 0) {
+      stockEl.textContent = 'Out of stock — restocking soon';
+    } else if (stock <= 5) {
+      stockEl.textContent = 'Only ' + stock + ' left — order before 6 PM for today\u2019s 4–6 PM slot';
+    } else {
+      stockEl.textContent = 'In stock: ' + stock + ' — order before 6 PM for today\u2019s 4–6 PM slot';
+    }
+
+    document.getElementById('pd-desc').textContent = p.description || '';
+
+    if (stock <= 0) {
+      document.getElementById('btn-add').disabled = true;
+      document.getElementById('btn-add').classList.add('opacity-50', 'cursor-not-allowed');
+      document.getElementById('btn-buy').disabled = true;
+      document.getElementById('btn-buy').classList.add('opacity-50', 'cursor-not-allowed');
+    }
+
+    renderThumbs();
+    renderQty();
+  }
+
+  function relatedCard(x) {
+    var price = Number(x.price) || 0;
+    return '<a href="product.html?id=' + esc(x.id) + '" class="bg-surface rounded-card border border-border overflow-hidden card-3d flex flex-col hover:-translate-y-1 transition-transform duration-200">' +
+      '<div class="aspect-[4/5] w-full bg-surface-subtle overflow-hidden">' +
+        '<img src="' + esc(x.image_url || '') + '" alt="' + esc(x.name || 'Product') + '" onerror="imgFallback(this)" class="w-full h-full object-cover">' +
+      '</div>' +
+      '<div class="p-md flex flex-col gap-xs flex-1">' +
+        '<span class="h-6 px-sm rounded-full ' + sizeClass(x.size_type) + ' font-caption text-caption inline-flex items-center self-start">' + sizeLabel(x.size_type) + '</span>' +
+        '<h3 class="font-title text-title-lg text-text-primary leading-snug line-clamp-2">' + esc(x.name || '') + '</h3>' +
+        '<span class="font-headline text-headline-md text-primary tabular-nums">' + fmtINR(price) + '</span>' +
+      '</div>' +
+    '</a>';
+  }
+
+  function loadRelated() {
+    api('GET', '/products').then(function (d) {
+      var all = (d && d.products) || [];
+      var list = all.filter(function (x) { return Number(x.id) !== Number(p.id); }).slice(0, 4);
+      if (!list.length) return;
+      document.getElementById('pd-related-grid').innerHTML = list.map(relatedCard).join('');
+      document.getElementById('pd-related-grid').querySelectorAll('img').forEach(function (im) {
+        if (!im.getAttribute('src')) imgFallback(im);
+      });
+      var rel = document.getElementById('pd-related');
+      rel.classList.remove('hidden');
+      rel.classList.add('flex');
+    }).catch(function () { /* related products are best effort */ });
+  }
+
+  function loadProduct() {
+    loadingEl.classList.remove('hidden');
+    contentEl.classList.add('hidden');
+    errorEl.classList.add('hidden');
+
+    api('GET', '/products/' + encodeURIComponent(id)).then(function (d) {
+      p = d.product;
+      qty = 1;
+      loadingEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+      render();
+      loadRelated();
+    }).catch(function (e) {
+      loadingEl.classList.add('hidden');
+      if (/not found/i.test(e.message)) {
+        toast('Product not found', false);
+        redirectShop();
+      } else {
+        toast(e.message, false);
+        errorEl.classList.remove('hidden');
+      }
+    });
+  }
+
+  document.getElementById('qty-minus').addEventListener('click', function () {
+    if (!p) return;
+    qty = Math.max(1, qty - 1);
+    renderQty();
+  });
+  document.getElementById('qty-plus').addEventListener('click', function () {
+    if (!p) return;
+    qty = Math.min(maxQty(), qty + 1);
+    renderQty();
+  });
+  document.getElementById('btn-add').addEventListener('click', function () {
+    if (!p) return;
+    Cart.add(p, qty);
+    updateCartBadge();
+    toast('Added to cart');
+  });
+  document.getElementById('btn-buy').addEventListener('click', function () {
+    if (!p) return;
+    Cart.add(p, qty);
+    updateCartBadge();
+    location.href = 'cart.html';
+  });
+  document.getElementById('pd-retry').addEventListener('click', loadProduct);
+
+  loadProduct();
+})();
+</script>
+</body></html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart — Chandra Flower Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2457D6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164D',
+        'secondary': '#7952C7',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EADDFF',
+        'on-secondary-container': '#25005A',
+        'accent-orange': '#FF8A35',
+        'on-accent-orange': '#321300',
+        'accent-orange-container': '#FFEDE5',
+        'on-accent-orange-container': '#743500',
+        'background': '#F8F9FF',
+        'on-background': '#20243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#20243A',
+        'surface-subtle': '#F0F0FB',
+        'on-surface-subtle': '#5D6172',
+        'text-primary': '#20243A',
+        'text-secondary': '#5D6172',
+        'border': '#E8EAF3',
+        'outline': '#E8EAF3',
+        'success': '#22A06B',
+        'on-success': '#002112',
+        'success-container': '#E3F6ED',
+        'on-success-container': '#003822',
+        'error': '#E5484D',
+        'on-error': '#3B0005',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#92011A',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#002112',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'button': '14px',
+        'input': '14px',
+        'card': '18px',
+        'sheet': '24px',
+        'nav': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-padding': '16px',
+        'section-gap': '24px',
+        'card-padding': '14px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'caption': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-bold': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'press-scale': '90ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'shimmer': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'press-scale': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'shimmer': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'press-scale': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'shimmer': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .card-3d { box-shadow: 0 12px 28px rgba(36, 87, 214, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="relative min-h-screen bg-background overflow-x-hidden pb-2xl">
+
+    <!-- Sticky Desktop Web Navbar -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-border shadow-[0_4px_20px_rgba(36,87,214,0.06)]">
+      <div class="max-w-[1280px] mx-auto px-xl h-[76px] flex items-center justify-between gap-lg">
+        <a href="index.html" class="flex items-center gap-sm shrink-0">
+          <div class="w-[40px] h-[40px] rounded-full bg-gradient-to-br from-primary to-secondary p-xs inline-flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-surface inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">local_florist</span>
+            </div>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary block leading-none">Chandra Flower Shop</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Salem · Same-day blooms</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main web navigation" class="hidden md:flex items-center gap-xl">
+          <a href="index.html" data-nav="home" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Home</a>
+          <a href="shop.html" data-nav="shop" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Shop</a>
+          <a href="index.html#occasions" data-nav="occasions" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Occasions</a>
+          <a href="orders.html" data-nav="orders" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Orders</a>
+          <a href="account.html" data-nav="account" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Account</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <span class="h-[40px] px-md rounded-full bg-surface-subtle border border-border text-text-primary font-label text-label inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label">Salem</span>
+          </span>
+          <a href="cart.html" data-nav="cart" class="h-[40px] px-lg rounded-full bg-primary text-on-primary font-label text-label inline-flex items-center gap-xs shadow-[0_8px_20px_rgba(36,87,214,0.2)]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label">Cart · <span data-cart-count>0</span></span>
+          </a>
+          <span data-auth-slot class="hidden lg:inline font-label text-label"></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1280px] mx-auto px-xl pt-xl flex flex-col gap-xl">
+      <div class="flex items-baseline justify-between gap-md flex-wrap">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">My Cart (<span data-cart-count>0</span> items)</h1>
+        <span data-design-text-token="label" class="font-label text-label text-on-success-container">Delivering to Salem · Today, 4–6 PM</span>
+      </div>
+
+      <!-- Empty cart state -->
+      <div id="cart-empty" class="hidden">
+        <div class="bg-surface rounded-sheet border border-border p-2xl card-3d flex flex-col items-center gap-md text-center">
+          <div class="w-[72px] h-[72px] rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[36px]" aria-hidden="true">shopping_bag</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-text-primary">Your cart is empty</h2>
+          <p class="font-body text-body text-text-secondary">Fresh blooms are waiting — pick something beautiful.</p>
+          <a href="shop.html" class="btn-primary px-xl inline-flex items-center justify-center press mt-sm">Continue Shopping</a>
+        </div>
+      </div>
+
+      <div id="cart-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <!-- Left Cart Items -->
+        <section class="lg:col-span-8 flex flex-col gap-md" aria-label="Cart items" id="cart-items"></section>
+
+        <!-- Right Order Summary -->
+        <aside class="lg:col-span-4 bg-surface rounded-sheet border border-border p-xl card-3d flex flex-col gap-lg" aria-label="Order summary">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Order Summary</h2>
+
+          <div class="flex items-center gap-sm">
+            <input type="text" id="coupon-input" placeholder="Apply coupon" aria-label="Coupon code" class="flex-1 h-[44px] px-md rounded-input bg-surface-subtle border border-border font-body text-body text-text-primary focus:border-primary focus:ring-0">
+            <button type="button" id="coupon-apply" class="h-[44px] px-lg rounded-button bg-primary-container text-on-primary-container font-label text-label press">Apply</button>
+          </div>
+          <span id="coupon-badge" class="self-start h-6 px-md rounded-full bg-success-container text-on-success-container font-caption text-caption inline-flex items-center gap-xs hidden">
+            <span id="coupon-badge-text">FRESH20 applied — 20% off</span>
+            <button type="button" id="coupon-remove" aria-label="Remove coupon" class="inline-flex items-center font-bold hover:text-error">✕</button>
+          </span>
+
+          <div class="flex flex-col gap-sm pt-md border-t border-border">
+            <div class="flex justify-between">
+              <span data-design-text-token="body" class="font-body text-body text-text-secondary">Subtotal</span>
+              <span data-design-text-token="body-bold" id="sum-subtotal" class="font-body text-body-bold text-text-primary tabular-nums">₹0</span>
+            </div>
+            <div class="flex justify-between">
+              <span data-design-text-token="body" class="font-body text-body text-text-secondary">Delivery</span>
+              <span data-design-text-token="label" class="font-label text-label text-on-success-container">FREE</span>
+            </div>
+            <div class="hidden flex justify-between" id="sum-disc-row">
+              <span data-design-text-token="body" class="font-body text-body text-text-secondary">Discount (<span id="sum-disc-code">FRESH20</span>)</span>
+              <span data-design-text-token="label" id="sum-discount" class="font-label text-label text-on-accent-orange-container tabular-nums">−₹0</span>
+            </div>
+            <div class="pt-md border-t border-border flex items-baseline justify-between">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-text-primary">Total</span>
+              <span data-design-text-token="headline-lg" id="sum-total" class="font-headline text-headline-lg text-primary tabular-nums">₹0</span>
+            </div>
+          </div>
+
+          <a href="checkout.html" id="checkout-btn" class="w-full h-[48px] rounded-button bg-primary text-on-primary font-body text-body-bold inline-flex items-center justify-center shadow-[0_8px_24px_rgba(36,87,214,0.2)]">Proceed to Checkout</a>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  if (!requireAuth()) return;
+  initNav('cart');
+
+  var navEl = document.querySelector('nav[aria-label="Main web navigation"]');
+  if (navEl && Store.user && Store.user.role === 'admin') {
+    var adminA = document.createElement('a');
+    adminA.href = 'admin.html';
+    adminA.setAttribute('data-nav', 'admin');
+    adminA.className = 'font-body text-body text-text-secondary hover:text-primary';
+    adminA.textContent = 'Admin';
+    navEl.appendChild(adminA);
+  }
+
+  var COUPON_CODE = 'FRESH20';
+  var COUPON_RATE = 0.2;
+
+  var itemsEl = document.getElementById('cart-items');
+  var emptyEl = document.getElementById('cart-empty');
+  var gridEl = document.getElementById('cart-grid');
+  var badge = document.getElementById('coupon-badge');
+  var input = document.getElementById('coupon-input');
+
+  function sizeClass(s) {
+    s = String(s || '').toLowerCase();
+    if (s === 'big') return 'chip-big';
+    if (s === 'bulk') return 'chip-bulk';
+    return 'chip-small';
+  }
+  function sizeLabel(s) {
+    s = String(s || '').toLowerCase();
+    if (s === 'big') return 'BIG';
+    if (s === 'bulk') return 'BULK';
+    return 'SMALL';
+  }
+  function discountRate() {
+    var v = parseFloat(localStorage.getItem('cfs_discount') || '0');
+    if (isNaN(v) || v < 0) v = 0;
+    if (v > 0.5) v = 0.5;
+    return v;
+  }
+
+  function itemHTML(it) {
+    var line = Number(it.price) * Number(it.qty);
+    return '<article class="bg-surface rounded-card border border-border p-lg card-3d flex items-center justify-between gap-lg">' +
+      '<div class="flex items-center gap-lg min-w-0">' +
+        '<img src="' + esc(it.image || '') + '" alt="' + esc(it.name || 'Product') + '" onerror="imgFallback(this)" class="w-[88px] h-[104px] rounded-DEFAULT object-cover shrink-0">' +
+        '<div class="min-w-0">' +
+          '<h2 data-design-text-token="title-lg" class="font-title text-title-lg text-text-primary truncate">' + esc(it.name || '') + '</h2>' +
+          '<span data-design-text-token="caption" class="mt-xs h-6 px-sm rounded-full ' + sizeClass(it.size) + ' font-caption text-caption inline-flex items-center">' + sizeLabel(it.size) + ' · ' + fmtINR(it.price) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="flex items-center gap-lg shrink-0">' +
+        '<div class="flex items-center gap-sm">' +
+          '<span class="font-body text-body-bold text-text-primary">Qty:</span>' +
+          '<div class="flex items-center gap-xs h-9 px-xs rounded-full bg-surface-subtle border border-border">' +
+            '<button type="button" data-act="dec" data-id="' + esc(it.id) + '" aria-label="Decrease quantity" class="w-7 h-7 rounded-full bg-surface border border-border inline-flex items-center justify-center text-text-primary font-body text-body-bold press">−</button>' +
+            '<span class="font-body text-body-bold text-text-primary tabular-nums w-5 text-center">' + Number(it.qty) + '</span>' +
+            '<button type="button" data-act="inc" data-id="' + esc(it.id) + '" aria-label="Increase quantity" class="w-7 h-7 rounded-full bg-surface border border-border inline-flex items-center justify-center text-text-primary font-body text-body-bold press">+</button>' +
+          '</div>' +
+        '</div>' +
+        '<span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">' + fmtINR(line) + '</span>' +
+        '<button type="button" data-act="rm" data-id="' + esc(it.id) + '" aria-label="Remove ' + esc(it.name || 'item') + ' from cart" class="w-9 h-9 rounded-full bg-error-container text-on-error-container inline-flex items-center justify-center press">' +
+          '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>' +
+        '</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderSummary() {
+    var items = Cart.items();
+    var sub = Cart.subtotal();
+    var rate = discountRate();
+    var disc = Math.round(sub * rate * 100) / 100;
+    var payable = sub - disc;
+
+    document.getElementById('sum-subtotal').textContent = fmtINR(sub);
+    document.getElementById('sum-total').textContent = fmtINR(payable);
+    document.getElementById('sum-disc-code').textContent = COUPON_CODE;
+    document.getElementById('sum-discount').textContent = '−' + fmtINR(disc);
+    var discRow = document.getElementById('sum-disc-row');
+    if (rate > 0) {
+      discRow.classList.remove('hidden');
+      discRow.classList.add('flex');
+    } else {
+      discRow.classList.add('hidden');
+      discRow.classList.remove('flex');
+    }
+
+    if (rate > 0) {
+      badge.classList.remove('hidden');
+      badge.classList.add('inline-flex');
+      document.getElementById('coupon-badge-text').textContent = COUPON_CODE + ' applied — 20% off';
+      if (!input.value) input.value = COUPON_CODE;
+    } else {
+      badge.classList.add('hidden');
+      badge.classList.remove('inline-flex');
+    }
+
+    var checkoutBtn = document.getElementById('checkout-btn');
+    if (items.length === 0) {
+      checkoutBtn.classList.add('opacity-50', 'pointer-events-none');
+      checkoutBtn.setAttribute('aria-disabled', 'true');
+    } else {
+      checkoutBtn.classList.remove('opacity-50', 'pointer-events-none');
+      checkoutBtn.removeAttribute('aria-disabled');
+    }
+    updateCartBadge();
+  }
+
+  function render() {
+    var items = Cart.items();
+    if (items.length === 0) {
+      emptyEl.classList.remove('hidden');
+      gridEl.classList.add('hidden');
+      updateCartBadge();
+      return;
+    }
+    emptyEl.classList.add('hidden');
+    gridEl.classList.remove('hidden');
+    itemsEl.innerHTML = items.map(itemHTML).join('');
+    itemsEl.querySelectorAll('img').forEach(function (im) {
+      if (!im.getAttribute('src')) imgFallback(im);
+    });
+    renderSummary();
+  }
+
+  itemsEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    var rawId = btn.getAttribute('data-id');
+    var items = Cart.items();
+    var target = items.find(function (i) { return String(i.id) === String(rawId); });
+    if (!target) return;
+
+    if (act === 'inc') Cart.setQty(target.id, Number(target.qty) + 1);
+    else if (act === 'dec') Cart.setQty(target.id, Number(target.qty) - 1);
+    else if (act === 'rm') { Cart.remove(target.id); toast('Removed from cart'); }
+    updateCartBadge();
+    render();
+  });
+
+  document.getElementById('coupon-apply').addEventListener('click', function () {
+    var code = (input.value || '').trim().toUpperCase();
+    if (code === COUPON_CODE) {
+      localStorage.setItem('cfs_discount', String(COUPON_RATE));
+      toast(COUPON_CODE + ' applied — 20% off');
+    } else {
+      localStorage.setItem('cfs_discount', '0');
+      toast('Invalid coupon code', false);
+    }
+    renderSummary();
+  });
+
+  document.getElementById('coupon-remove').addEventListener('click', function () {
+    localStorage.setItem('cfs_discount', '0');
+    input.value = '';
+    toast('Coupon removed');
+    renderSummary();
+  });
+
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      document.getElementById('coupon-apply').click();
+    }
+  });
+
+  document.getElementById('checkout-btn').addEventListener('click', function (e) {
+    if (Cart.items().length === 0) {
+      e.preventDefault();
+      toast('Your cart is empty', false);
+    }
+  });
+
+  render();
+})();
+</script>
+</body></html>

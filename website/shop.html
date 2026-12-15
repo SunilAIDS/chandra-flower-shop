@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Shop — Chandra Flower Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2457D6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164D',
+        'secondary': '#7952C7',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EADDFF',
+        'on-secondary-container': '#25005A',
+        'accent-orange': '#FF8A35',
+        'on-accent-orange': '#321300',
+        'accent-orange-container': '#FFEDE5',
+        'on-accent-orange-container': '#743500',
+        'background': '#F8F9FF',
+        'on-background': '#20243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#20243A',
+        'surface-subtle': '#F0F0FB',
+        'on-surface-subtle': '#5D6172',
+        'text-primary': '#20243A',
+        'text-secondary': '#5D6172',
+        'border': '#E8EAF3',
+        'outline': '#E8EAF3',
+        'success': '#22A06B',
+        'on-success': '#002112',
+        'success-container': '#E3F6ED',
+        'on-success-container': '#003822',
+        'error': '#E5484D',
+        'on-error': '#3B0005',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#92011A',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#002112',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'button': '14px',
+        'input': '14px',
+        'card': '18px',
+        'sheet': '24px',
+        'nav': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-padding': '16px',
+        'section-gap': '24px',
+        'card-padding': '14px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'caption': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-bold': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'press-scale': '90ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'shimmer': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'press-scale': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'shimmer': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'press-scale': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'shimmer': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="stylesheet" href="assets/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .material-symbols-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    [hidden] { display: none !important; }
+    .card-3d {
+      box-shadow: 0 12px 28px rgba(36, 87, 214, 0.1), 0 3px 8px rgba(36, 87, 214, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .card-3d:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(36, 87, 214, 0.16), 0 6px 14px rgba(36, 87, 214, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="relative min-h-[1024px] bg-background overflow-x-hidden pb-2xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Desktop Web Navbar (Shop active) -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-border shadow-[0_4px_20px_rgba(36,87,214,0.06)]">
+      <div class="max-w-[1280px] mx-auto px-xl h-[76px] flex items-center justify-between gap-lg">
+        <a href="index.html" class="flex items-center gap-sm shrink-0">
+          <div class="w-[40px] h-[40px] rounded-full bg-gradient-to-br from-primary to-secondary p-xs inline-flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-surface inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">local_florist</span>
+            </div>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary block leading-none">Chandra Flower Shop</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Salem · Same-day blooms</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main web navigation" class="hidden md:flex items-center gap-xl">
+          <a href="index.html" data-nav="home" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Home</a>
+          <a href="shop.html" data-nav="shop" data-design-text-token="label" class="font-label text-label text-primary">Shop</a>
+          <a href="index.html#occasions" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Occasions</a>
+          <a href="orders.html" data-nav="orders" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Orders</a>
+          <a href="account.html" data-nav="account" data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary">Account</a>
+          <a href="admin.html" data-nav="admin" data-admin-link data-design-text-token="body" class="font-body text-body text-text-secondary hover:text-primary" hidden>Admin</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <span data-auth-slot class="font-label text-label"></span>
+          <button type="button" class="h-[40px] px-md rounded-full bg-surface-subtle border border-border text-text-primary font-label text-label inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label">Salem</span>
+            <span class="material-symbols-outlined text-[16px] text-text-secondary" aria-hidden="true">expand_more</span>
+          </button>
+          <a href="cart.html" class="h-[40px] px-lg rounded-full bg-primary text-on-primary font-label text-label inline-flex items-center gap-xs shadow-[0_8px_20px_rgba(36,87,214,0.2)]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label">Cart · <span data-cart-count>0</span></span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1280px] mx-auto px-xl pt-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+      <!-- Left Filter Sidebar -->
+      <aside class="lg:col-span-3 bg-surface rounded-card border border-border p-lg card-3d flex flex-col gap-lg" aria-label="Shop filters">
+        <div class="flex items-center justify-between">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Filters</h1>
+          <span id="filter-count" data-design-text-token="caption" class="h-6 px-sm rounded-full bg-primary-container text-on-primary-container font-caption text-caption inline-flex items-center">0 active</span>
+        </div>
+
+        <!-- Order Size Filter -->
+        <div class="flex flex-col gap-sm">
+          <p data-design-text-token="label" class="font-label text-label text-text-primary">Order Size</p>
+          <div class="flex flex-col gap-xs" role="tablist">
+            <button type="button" data-size="all" class="web-size-btn h-[40px] px-md rounded-DEFAULT bg-primary text-on-primary font-label text-label text-left flex items-center justify-between">
+              <span>All Sizes</span>
+              <span data-count data-design-text-token="caption" class="font-caption text-caption">…</span>
+            </button>
+            <button type="button" data-size="SMALL" class="web-size-btn h-[40px] px-md rounded-DEFAULT bg-surface-subtle text-text-primary font-label text-label text-left flex items-center justify-between">
+              <span>SMALL · Daily Pooja</span>
+              <span data-count data-design-text-token="caption" class="font-caption text-caption">…</span>
+            </button>
+            <button type="button" data-size="BIG" class="web-size-btn h-[40px] px-md rounded-DEFAULT bg-surface-subtle text-text-primary font-label text-label text-left flex items-center justify-between">
+              <span>BIG · Weddings</span>
+              <span data-count data-design-text-token="caption" class="font-caption text-caption">…</span>
+            </button>
+            <button type="button" data-size="BULK" class="web-size-btn h-[40px] px-md rounded-DEFAULT bg-surface-subtle text-text-primary font-label text-label text-left flex items-center justify-between">
+              <span>BULK · Wholesale</span>
+              <span data-count data-design-text-token="caption" class="font-caption text-caption">…</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="flex flex-col gap-sm pt-md border-t border-border">
+          <p data-design-text-token="label" class="font-label text-label text-text-primary">Categories</p>
+          <div id="shop-cats" class="flex flex-col gap-sm">
+            <div class="skeleton h-5 w-2/3"></div>
+            <div class="skeleton h-5 w-1/2"></div>
+            <div class="skeleton h-5 w-3/5"></div>
+            <div class="skeleton h-5 w-1/2"></div>
+          </div>
+        </div>
+      </aside>
+      <!-- Right Catalog Area -->
+      <section class="lg:col-span-9 flex flex-col gap-lg" aria-label="Product catalog">
+        <!-- Search & Sort Bar -->
+        <div class="bg-surface rounded-card border border-border p-md shadow-[0_8px_24px_rgba(36,87,214,0.06)] flex flex-wrap items-center justify-between gap-md">
+          <form role="search" class="flex-1 min-w-[240px] h-[44px] px-md rounded-input bg-surface-subtle border border-border flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">search</span>
+            <input type="search" id="shop-search" placeholder="Search roses, garlands, bouquets…" aria-label="Search shop" class="w-full bg-transparent border-0 p-0 font-body text-body text-text-primary placeholder:text-text-secondary focus:ring-0">
+          </form>
+
+          <div class="flex items-center gap-md">
+            <span id="web-shop-count" data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Loading fresh items…</span>
+            <select id="shop-sort" aria-label="Sort products" class="h-[40px] pl-md pr-xl rounded-button bg-surface-subtle border border-border font-label text-label text-text-primary focus:border-primary focus:ring-0">
+              <option>Popular</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 3-Column 3D Product Grid -->
+        <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+          <div class="card-3d h-full bg-surface rounded-card border border-border overflow-hidden"><div class="skeleton aspect-[4/5] w-full"></div><div class="p-lg flex flex-col gap-sm"><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-6 w-1/3"></div><div class="skeleton h-4 w-full"></div><div class="skeleton h-10 w-full mt-md"></div></div></div>
+          <div class="card-3d h-full bg-surface rounded-card border border-border overflow-hidden"><div class="skeleton aspect-[4/5] w-full"></div><div class="p-lg flex flex-col gap-sm"><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-6 w-1/3"></div><div class="skeleton h-4 w-full"></div><div class="skeleton h-10 w-full mt-md"></div></div></div>
+          <div class="card-3d h-full bg-surface rounded-card border border-border overflow-hidden"><div class="skeleton aspect-[4/5] w-full"></div><div class="p-lg flex flex-col gap-sm"><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-6 w-1/3"></div><div class="skeleton h-4 w-full"></div><div class="skeleton h-10 w-full mt-md"></div></div></div>
+          <div class="card-3d h-full bg-surface rounded-card border border-border overflow-hidden"><div class="skeleton aspect-[4/5] w-full"></div><div class="p-lg flex flex-col gap-sm"><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-6 w-1/3"></div><div class="skeleton h-4 w-full"></div><div class="skeleton h-10 w-full mt-md"></div></div></div>
+          <div class="card-3d h-full bg-surface rounded-card border border-border overflow-hidden"><div class="skeleton aspect-[4/5] w-full"></div><div class="p-lg flex flex-col gap-sm"><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-6 w-1/3"></div><div class="skeleton h-4 w-full"></div><div class="skeleton h-10 w-full mt-md"></div></div></div>
+          <div class="card-3d h-full bg-surface rounded-card border border-border overflow-hidden"><div class="skeleton aspect-[4/5] w-full"></div><div class="p-lg flex flex-col gap-sm"><div class="skeleton h-4 w-3/4"></div><div class="skeleton h-6 w-1/3"></div><div class="skeleton h-4 w-full"></div><div class="skeleton h-10 w-full mt-md"></div></div></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      if (!requireAuth()) return;
+      initNav('shop');
+
+      if (Store.user && Store.user.role === 'admin') {
+        document.querySelectorAll('[data-admin-link]').forEach(function (el) { el.hidden = false; });
+      }
+
+      var grid = document.getElementById('shop-grid');
+      var catsEl = document.getElementById('shop-cats');
+      var searchEl = document.getElementById('shop-search');
+      var sortEl = document.getElementById('shop-sort');
+      var countEl = document.getElementById('web-shop-count');
+      var activeEl = document.getElementById('filter-count');
+
+      var products = [];
+      var cats = [];
+      var size = 'all';
+      var catSet = new Set();
+      var query = '';
+      var productsError = '';
+      var loaded = false;
+
+      var SIZE_ACTIVE = 'web-size-btn h-[40px] px-md rounded-DEFAULT bg-primary text-on-primary font-label text-label text-left flex items-center justify-between';
+      var SIZE_IDLE = 'web-size-btn h-[40px] px-md rounded-DEFAULT bg-surface-subtle text-text-primary font-label text-label text-left flex items-center justify-between';
+
+      var sizeBtns = Array.prototype.slice.call(document.querySelectorAll('.web-size-btn'));
+
+      function sizeChipClass(sz) {
+        if (sz === 'BIG') return 'chip-big';
+        if (sz === 'BULK') return 'chip-bulk';
+        return 'chip-small';
+      }
+
+      function hintFor(stock) {
+        if (stock <= 0) return { text: 'Out of stock', cls: 'text-on-error-container' };
+        if (stock <= 5) return { text: 'Only ' + stock + ' left', cls: 'text-on-accent-orange-container' };
+        return { text: 'In stock', cls: 'text-on-success-container' };
+      }
+
+      function cardHTML(p) {
+        var stock = Number(p.stock || 0);
+        var sold = stock <= 0;
+        var h = hintFor(stock);
+        var sizeLabel = String(p.size_type || '').toUpperCase();
+        var out = '';
+        out += '<article data-size="' + esc(sizeLabel) + '" class="web-shop-card relative card-3d h-full bg-surface rounded-card border border-border overflow-hidden flex flex-col justify-between">';
+        if (!sold) {
+          out += '<a href="product.html?id=' + encodeURIComponent(p.id) + '" class="absolute inset-0 z-[1]" aria-label="View ' + esc(p.name) + '"></a>';
+        }
+        out += '<div class="relative aspect-[4/5] w-full overflow-hidden bg-surface-subtle">';
+        out += '<img src="' + esc(p.image_url || '') + '" alt="' + esc(p.name) + '" onerror="imgFallback(this)" class="' + (sold ? 'w-full h-full object-cover grayscale opacity-75' : 'w-full h-full object-cover') + '">';
+        if (sold) {
+          out += '<span class="absolute top-sm left-sm h-6 px-sm rounded-full bg-error-container text-on-error-container font-caption text-caption inline-flex items-center">Sold out</span>';
+        }
+        out += '<span class="absolute bottom-sm left-sm h-6 px-sm rounded-full font-caption text-caption inline-flex items-center ' + sizeChipClass(sizeLabel) + '">' + esc(sizeLabel) + '</span>';
+        out += '</div>';
+        out += '<div class="p-lg flex flex-col gap-xs flex-1 justify-between">';
+        out += '<div>';
+        out += '<h2 class="font-body text-body-bold ' + (sold ? 'text-text-secondary' : 'text-text-primary') + '">' + esc(p.name) + '</h2>';
+        if (p.description) {
+          out += '<p class="font-caption text-caption text-text-secondary mt-xs line-clamp-2">' + esc(p.description) + '</p>';
+        }
+        out += '<p class="font-headline text-headline-md tabular-nums mt-xs ' + (sold ? 'text-text-secondary' : 'text-primary') + '">' + fmtINR(Number(p.price)) + '</p>';
+        out += '<p class="font-caption text-caption mt-xs ' + h.cls + '">' + h.text + '</p>';
+        out += '</div>';
+        if (sold) {
+          out += '<button type="button" disabled class="mt-md w-full h-[40px] rounded-button bg-surface-subtle text-text-secondary font-label text-label cursor-not-allowed">Sold out</button>';
+        } else {
+          out += '<button type="button" data-add="' + esc(String(p.id)) + '" class="relative z-[2] mt-md w-full h-[40px] rounded-button bg-primary text-on-primary font-label text-label">+ Add to Cart</button>';
+        }
+        out += '</div>';
+        out += '</article>';
+        return out;
+      }
+
+      function hasCategory(p) {
+        if (catSet.size === 0) return true;
+        var pc = String(p.category || '').toLowerCase();
+        var found = false;
+        catSet.forEach(function (c) {
+          if (String(c).toLowerCase() === pc) found = true;
+        });
+        return found;
+      }
+
+      function resetBtns() {
+        sizeBtns.forEach(function (b) { b.className = SIZE_IDLE; });
+      }
+
+      function updateSizeCounts() {
+        var counts = { all: products.length, SMALL: 0, BIG: 0, BULK: 0 };
+        products.forEach(function (p) {
+          var sz = String(p.size_type || '').toUpperCase();
+          if (counts[sz] !== undefined) counts[sz] += 1;
+        });
+        sizeBtns.forEach(function (b) {
+          var key = b.dataset.size || 'all';
+          var el = b.querySelector('[data-count]');
+          if (el) el.textContent = counts[key] !== undefined ? counts[key] : 0;
+        });
+      }
+
+      function syncCatBoxes() {
+        var all = catsEl.querySelector('[data-all]');
+        if (all) all.checked = catSet.size === 0;
+        Array.prototype.forEach.call(catsEl.querySelectorAll('input[type="checkbox"]:not([data-all])'), function (b) {
+          b.checked = catSet.has(b.value);
+        });
+      }
+
+      function buildCats(list) {
+        var html = '<label class="flex items-center gap-sm cursor-pointer"><input type="checkbox" data-all checked class="rounded text-primary focus:ring-primary"><span class="font-body text-body text-text-primary">All categories</span></label>';
+        list.forEach(function (c) {
+          html += '<label class="flex items-center gap-sm cursor-pointer"><input type="checkbox" value="' + esc(c.category) + '" class="rounded text-primary focus:ring-primary"><span class="font-body text-body text-text-primary">' + esc(c.category) + '</span></label>';
+        });
+        catsEl.innerHTML = html;
+
+        var allChk = catsEl.querySelector('[data-all]');
+        var boxes = Array.prototype.slice.call(catsEl.querySelectorAll('input[type="checkbox"]:not([data-all])'));
+
+        allChk.addEventListener('change', function () {
+          if (allChk.checked) {
+            catSet.clear();
+            syncCatBoxes();
+            render();
+          } else {
+            allChk.checked = true;
+          }
+        });
+
+        boxes.forEach(function (chk) {
+          chk.addEventListener('change', function () {
+            if (chk.checked) catSet.add(chk.value);
+            else catSet.delete(chk.value);
+            syncCatBoxes();
+            render();
+          });
+        });
+      }
+
+      function emptyCard() {
+        return '<div class="col-span-full bg-surface rounded-card border border-border p-2xl card-3d flex flex-col items-center gap-md text-center">' +
+          '<span class="material-symbols-outlined text-[40px] text-text-secondary" aria-hidden="true">search_off</span>' +
+          '<p class="font-headline text-headline-md text-text-primary">No flowers match your filters</p>' +
+          '<p class="font-body text-body text-text-secondary max-w-prose">Try a different search, size or category — or clear the filters to see everything fresh in Salem today.</p>' +
+          '<button type="button" id="clear-filters" class="mt-sm h-[40px] px-lg rounded-button bg-primary text-on-primary font-label text-label">Clear Filters</button>' +
+          '</div>';
+      }
+
+      function errorCard(msg) {
+        return '<div class="col-span-full bg-surface rounded-card border border-border p-2xl card-3d flex flex-col items-center gap-md text-center">' +
+          '<span class="material-symbols-outlined text-[40px] text-text-secondary" aria-hidden="true">error_outline</span>' +
+          '<p class="font-headline text-headline-md text-text-primary">Could not load flowers</p>' +
+          '<p class="font-body text-body text-text-secondary max-w-prose">' + esc(msg) + '</p>' +
+          '<button type="button" id="shop-retry" class="mt-sm h-[40px] px-lg rounded-button bg-primary text-on-primary font-label text-label">Try again</button>' +
+          '</div>';
+      }
+
+      function render() {
+        if (productsError || !loaded) return;
+
+        var list = products.filter(function (p) {
+          var sz = String(p.size_type || '').toUpperCase();
+          if (size !== 'all' && sz !== size) return false;
+          if (!hasCategory(p)) return false;
+          if (query && String(p.name || '').toLowerCase().indexOf(query) === -1) return false;
+          return true;
+        });
+
+        var mode = sortEl.selectedIndex;
+        if (mode === 1) {
+          list.sort(function (a, b) { return Number(a.price) - Number(b.price); });
+        } else if (mode === 2) {
+          list.sort(function (a, b) { return Number(b.price) - Number(a.price); });
+        }
+
+        var active = (size !== 'all' ? 1 : 0) + catSet.size;
+        activeEl.textContent = active + ' active';
+        countEl.textContent = list.length + ' fresh items in Salem';
+
+        if (!list.length) {
+          grid.innerHTML = emptyCard();
+          return;
+        }
+        grid.innerHTML = list.map(cardHTML).join('');
+      }
+
+      function showError(msg) {
+        productsError = msg;
+        grid.innerHTML = errorCard(msg);
+        countEl.textContent = '0 fresh items in Salem';
+        sizeBtns.forEach(function (b) {
+          var el = b.querySelector('[data-count]');
+          if (el) el.textContent = '–';
+        });
+      }
+
+      function resetFilters() {
+        size = 'all';
+        resetBtns();
+        var allBtn = sizeBtns.find(function (b) { return b.dataset.size === 'all'; });
+        if (allBtn) allBtn.className = SIZE_ACTIVE;
+        catSet.clear();
+        syncCatBoxes();
+        query = '';
+        searchEl.value = '';
+        render();
+      }
+
+      sizeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          size = btn.dataset.size || 'all';
+          resetBtns();
+          btn.className = SIZE_ACTIVE;
+          render();
+        });
+      });
+
+      searchEl.addEventListener('input', function () {
+        query = searchEl.value.trim().toLowerCase();
+        render();
+      });
+
+      searchEl.form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+      sortEl.addEventListener('change', function () { render(); });
+
+      grid.addEventListener('click', function (e) {
+        if (e.target.closest('#clear-filters')) { resetFilters(); return; }
+        if (e.target.closest('#shop-retry')) { load(); return; }
+        var btn = e.target.closest('[data-add]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-add');
+        var p = null;
+        for (var i = 0; i < products.length; i++) {
+          if (String(products[i].id) === id) { p = products[i]; break; }
+        }
+        if (!p) return;
+        Cart.add(p);
+        toast('Added to cart');
+      });
+
+      async function load() {
+        productsError = '';
+        var deep = qs('category');
+
+        var catsPromise = api('GET', '/products/categories').then(function (d) {
+          cats = d.categories || [];
+          buildCats(cats);
+          if (deep) {
+            var match = null;
+            for (var i = 0; i < cats.length; i++) {
+              if (String(cats[i].category).toLowerCase() === String(deep).toLowerCase()) { match = cats[i]; break; }
+            }
+            catSet = new Set([match ? match.category : deep]);
+            syncCatBoxes();
+          }
+        }).catch(function (e) {
+          catsEl.innerHTML = '<p class="font-body text-body text-text-secondary">Categories could not be loaded.</p>';
+          if (deep) catSet = new Set([deep]);
+          toast(e.message, false);
+        });
+
+        var prodsPromise = api('GET', '/products').then(function (d) {
+          products = d.products || [];
+          loaded = true;
+          updateSizeCounts();
+          render();
+        }).catch(function (e) {
+          showError(e.message);
+          toast(e.message, false);
+        });
+
+        await Promise.all([catsPromise, prodsPromise]);
+        render();
+      }
+
+      load();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Sign Up — Chandra Flower Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2457D6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#00164D',
+        'secondary': '#7952C7',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EADDFF',
+        'on-secondary-container': '#25005A',
+        'accent-orange': '#FF8A35',
+        'on-accent-orange': '#321300',
+        'accent-orange-container': '#FFEDE5',
+        'on-accent-orange-container': '#743500',
+        'background': '#F8F9FF',
+        'on-background': '#20243A',
+        'surface': '#FFFFFF',
+        'on-surface': '#20243A',
+        'surface-subtle': '#F0F0FB',
+        'on-surface-subtle': '#5D6172',
+        'text-primary': '#20243A',
+        'text-secondary': '#5D6172',
+        'border': '#E8EAF3',
+        'outline': '#E8EAF3',
+        'success': '#22A06B',
+        'on-success': '#002112',
+        'success-container': '#E3F6ED',
+        'on-success-container': '#003822',
+        'error': '#E5484D',
+        'on-error': '#3B0005',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#92011A',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#002112',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'button': '14px',
+        'input': '14px',
+        'card': '18px',
+        'sheet': '24px',
+        'nav': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-padding': '16px',
+        'section-gap': '24px',
+        'card-padding': '14px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'caption': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-bold': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'press-scale': '90ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'shimmer': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'press-scale': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'shimmer': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'press-scale': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'shimmer': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <main class="relative min-h-[884px] max-w-[390px] mx-auto bg-background overflow-hidden px-page-padding py-xl flex flex-col justify-between gap-lg">
+
+    <!-- Subtle Organic Petal -->
+    <svg aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-44 h-44 text-primary opacity-[0.05] translate-x-10 -translate-y-10" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M100 10 C140 20, 180 60, 175 110 C170 155, 120 185, 75 170 C35 155, 15 105, 35 60 C50 25, 75 5, 100 10 Z"></path>
+    </svg>
+
+    <div class="relative z-10 flex flex-col gap-lg">
+      <!-- Top Brand Header -->
+      <div class="flex flex-col gap-sm pt-sm">
+        <a href="index.html" aria-label="Chandra Flower Shop home" class="w-[48px] h-[48px] rounded-full bg-primary-container text-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">local_florist</span>
+        </a>
+        <h1 id="auth-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">Welcome back</h1>
+        <p id="auth-subtitle" data-design-text-token="body" class="font-body text-body text-text-secondary">Sign in to browse fresh flowers in your city.</p>
+      </div>
+
+      <!-- Segmented Tab Switch: Log in | Sign up -->
+      <div class="p-xs rounded-card bg-surface border border-border shadow-blue grid grid-cols-2 gap-xs" role="tablist">
+        <button id="tab-login" type="button" role="tab" aria-selected="true" class="h-[40px] rounded-DEFAULT bg-primary text-on-primary font-label text-label transition-colors duration-state-change">
+          <span data-design-text-token="label">Log in</span>
+        </button>
+        <button id="tab-signup" type="button" role="tab" aria-selected="false" class="h-[40px] rounded-DEFAULT bg-transparent text-text-secondary font-label text-label transition-colors duration-state-change">
+          <span data-design-text-token="label">Sign up</span>
+        </button>
+      </div>
+
+      <!-- Auth Form Card -->
+      <form id="auth-form" class="bg-surface rounded-card border border-border p-lg shadow-blue flex flex-col gap-md" novalidate>
+        <!-- Full Name (Sign up only) -->
+        <div id="fullname-group" class="flex flex-col gap-xs" hidden>
+          <label for="auth-name" data-design-text-token="label" class="font-label text-label text-text-primary">Full name</label>
+          <input id="auth-name" type="text" placeholder="Priya Sundaram" class="h-[48px] px-md rounded-input bg-surface-subtle border border-border font-body text-body text-text-primary placeholder:text-text-secondary focus:border-primary focus:bg-surface focus:ring-0">
+        </div>
+
+        <!-- Email -->
+        <div class="flex flex-col gap-xs">
+          <label for="auth-email" data-design-text-token="label" class="font-label text-label text-text-primary">Email</label>
+          <input id="auth-email" type="email" placeholder="priya@email.com" autocomplete="email" class="h-[48px] px-md rounded-input bg-surface-subtle border border-border font-body text-body text-text-primary placeholder:text-text-secondary focus:border-primary focus:bg-surface focus:ring-0">
+        </div>
+
+        <!-- Password with Show/Hide Eye -->
+        <div class="flex flex-col gap-xs">
+          <label for="auth-password" data-design-text-token="label" class="font-label text-label text-text-primary">Password</label>
+          <div class="relative flex items-center">
+            <input id="auth-password" type="password" placeholder="Enter password" autocomplete="current-password" class="w-full h-[48px] pl-md pr-2xl rounded-input bg-surface-subtle border border-border font-body text-body text-text-primary placeholder:text-text-secondary focus:border-primary focus:bg-surface focus:ring-0">
+            <button id="toggle-pwd" type="button" aria-label="Show password" class="absolute right-md text-text-secondary inline-flex items-center justify-center">
+              <span id="pwd-eye" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Choose your city dropdown -->
+        <div class="flex flex-col gap-xs">
+          <label for="auth-city" data-design-text-token="label" class="font-label text-label text-text-primary">Choose your city</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-primary absolute left-md pointer-events-none" aria-hidden="true">location_on</span>
+            <select id="auth-city" class="w-full h-[48px] pl-2xl pr-xl rounded-input bg-surface-subtle border border-border font-body text-body text-text-primary focus:border-primary focus:bg-surface focus:ring-0">
+              <option value="salem" selected>Salem (Tamil Nadu)</option>
+              <option value="erode">Erode</option>
+              <option value="namakkal">Namakkal</option>
+              <option value="coimbatore">Coimbatore</option>
+            </select>
+          </div>
+          <p data-design-text-token="caption" class="font-caption text-caption text-text-secondary">Shows flowers &amp; garlands fresh in your city</p>
+        </div>
+
+        <button id="auth-submit" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-xs w-full h-[48px] rounded-button bg-primary text-on-primary font-body text-body-bold inline-flex items-center justify-center shadow-[0_8px_24px_rgba(36,87,214,0.2)] transition-transform duration-press-scale active:scale-[0.98] disabled:opacity-60 disabled:cursor-wait">
+          <span id="auth-submit-label" data-design-text-token="body-bold">Log In</span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-md">
+        <span class="h-px flex-1 bg-border"></span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-text-secondary">or continue with</span>
+        <span class="h-px flex-1 bg-border"></span>
+      </div>
+
+      <!-- Social / OTP Buttons -->
+      <div class="grid grid-cols-2 gap-md">
+        <button id="btn-google" type="button" class="h-[48px] rounded-button bg-surface border border-border text-text-primary font-label text-label inline-flex items-center justify-center gap-sm shadow-[0_8px_24px_rgba(36,87,214,0.06)]">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">mail</span>
+          <span data-design-text-token="label">Google</span>
+        </button>
+        <button id="btn-otp-open" type="button" aria-expanded="false" aria-controls="otp-card" class="h-[48px] rounded-button bg-surface border border-border text-text-primary font-label text-label inline-flex items-center justify-center gap-sm shadow-[0_8px_24px_rgba(36,87,214,0.06)]">
+          <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">smartphone</span>
+          <span data-design-text-token="label">Phone OTP</span>
+        </button>
+      </div>
+
+      <!-- Phone OTP Card -->
+      <div id="otp-card" class="bg-surface rounded-card border border-border p-lg shadow-blue flex flex-col gap-md" hidden>
+        <div class="flex flex-col gap-xs">
+          <label for="otp-phone" data-design-text-token="label" class="font-label text-label text-text-primary">Phone number</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-primary absolute left-md pointer-events-none" aria-hidden="true">smartphone</span>
+            <input id="otp-phone" type="tel" inputmode="numeric" placeholder="98765 43210" maxlength="15" class="w-full h-[48px] pl-2xl pr-md rounded-input bg-surface-subtle border border-border font-body text-body text-text-primary placeholder:text-text-secondary focus:border-primary focus:bg-surface focus:ring-0">
+          </div>
+          <p data-design-text-token="caption" class="font-caption text-caption text-text-secondary">We'll text you a 6-digit code (India +91)</p>
+        </div>
+
+        <button id="otp-send" type="button" class="w-full h-[48px] rounded-button bg-primary text-on-primary font-body text-body-bold inline-flex items-center justify-center gap-sm shadow-[0_8px_24px_rgba(36,87,214,0.2)] transition-transform duration-press-scale active:scale-[0.98] disabled:opacity-60 disabled:cursor-wait">
+          <span id="otp-send-label">Send code</span>
+        </button>
+
+        <!-- Dev code hint (only while SMS unconfigured) -->
+        <div id="otp-dev-hint" hidden class="flex flex-col gap-xs rounded-input bg-accent-orange-container border border-accent-orange px-md py-sm">
+          <p class="font-caption text-caption text-on-accent-orange-container">SMS is not configured yet.</p>
+          <p id="otp-dev-code" class="mono font-mono text-mono text-on-accent-orange-container font-bold">Dev code: —</p>
+        </div>
+
+        <!-- Code entry (revealed after a code is sent) -->
+        <div id="otp-code-group" class="flex flex-col gap-xs" hidden>
+          <label for="otp-code" data-design-text-token="label" class="font-label text-label text-text-primary">Enter 6-digit code</label>
+          <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" maxlength="6" class="h-[48px] px-md text-center tracking-[0.3em] rounded-input bg-surface-subtle border border-border font-mono text-mono text-text-primary placeholder:text-text-secondary focus:border-primary focus:bg-surface focus:ring-0">
+          <div class="flex items-center justify-between gap-md">
+            <button id="otp-resend" type="button" class="font-label text-label text-primary hover:underline disabled:opacity-60 disabled:cursor-wait">Resend code</button>
+            <button id="otp-verify" type="button" class="h-[40px] px-lg rounded-button bg-primary text-on-primary font-label text-label inline-flex items-center justify-center shadow-[0_8px_24px_rgba(36,87,214,0.2)] disabled:opacity-60 disabled:cursor-wait">
+              <span id="otp-verify-label">Verify &amp; continue</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p data-design-text-token="caption" class="relative z-10 text-center font-caption text-caption text-text-secondary">
+      By continuing, you agree to our Terms &amp; Privacy Policy.
+    </p>
+
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      initNav('login');
+
+      /* Already signed in? Go home. */
+      if (Store.token) { location.href = 'index.html'; return; }
+
+      /* ---------- Elements ---------- */
+      var tabLogin = document.getElementById('tab-login');
+      var tabSignup = document.getElementById('tab-signup');
+      var nameGroup = document.getElementById('fullname-group');
+      var heading = document.getElementById('auth-heading');
+      var subtitle = document.getElementById('auth-subtitle');
+      var submitBtn = document.getElementById('auth-submit');
+      var submitLabel = document.getElementById('auth-submit-label');
+      var form = document.getElementById('auth-form');
+
+      var isSignup = false;
+
+      /* ---------- Busy helper (disabled + spinner text) ---------- */
+      function spinnerHTML(text) {
+        return '<span class="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span><span>' + esc(text) + '</span>';
+      }
+      function setBusy(btn, labelEl, on, busyText, idleHTML) {
+        btn.disabled = on;
+        if (labelEl) labelEl.innerHTML = on ? spinnerHTML(busyText) : idleHTML;
+        else btn.innerHTML = on ? spinnerHTML(busyText) : idleHTML;
+      }
+      var submitIdle = submitLabel.innerHTML;
+      var otpSendBtn = document.getElementById('otp-send');
+      var otpSendLabel = document.getElementById('otp-send-label');
+      var otpSendIdle = otpSendLabel.innerHTML;
+      var otpVerifyBtn = document.getElementById('otp-verify');
+      var otpVerifyLabel = document.getElementById('otp-verify-label');
+      var otpVerifyIdle = otpVerifyLabel.innerHTML;
+      var otpResendBtn = document.getElementById('otp-resend');
+      var otpResendIdle = otpResendBtn.innerHTML;
+      var otpResendBusy = spinnerHTML('Sending…');
+
+      /* ---------- Mode switch: Log in | Sign up ---------- */
+      function setMode(nextIsSignup) {
+        isSignup = nextIsSignup;
+        nameGroup.hidden = !isSignup;
+        heading.textContent = isSignup ? 'Create your account' : 'Welcome back';
+        subtitle.textContent = isSignup
+          ? 'Fresh flowers and garlands delivered in your city.'
+          : 'Sign in to browse fresh flowers in your city.';
+        submitLabel.textContent = isSignup ? 'Create Account' : 'Log In';
+        submitIdle = submitLabel.innerHTML;
+        document.getElementById('auth-password').setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
+        tabLogin.setAttribute('aria-selected', String(!isSignup));
+        tabSignup.setAttribute('aria-selected', String(isSignup));
+        tabLogin.className = !isSignup
+          ? 'h-[40px] rounded-DEFAULT bg-primary text-on-primary font-label text-label transition-colors duration-state-change'
+          : 'h-[40px] rounded-DEFAULT bg-transparent text-text-secondary font-label text-label transition-colors duration-state-change';
+        tabSignup.className = isSignup
+          ? 'h-[40px] rounded-DEFAULT bg-primary text-on-primary font-label text-label transition-colors duration-state-change'
+          : 'h-[40px] rounded-DEFAULT bg-transparent text-text-secondary font-label text-label transition-colors duration-state-change';
+      }
+
+      tabLogin.addEventListener('click', function () { if (!submitBtn.disabled) setMode(false); });
+      tabSignup.addEventListener('click', function () { if (!submitBtn.disabled) setMode(true); });
+
+      /* ---------- Show / hide password ---------- */
+      var pwdInput = document.getElementById('auth-password');
+      var pwdBtn = document.getElementById('toggle-pwd');
+      var pwdEye = document.getElementById('pwd-eye');
+      pwdBtn.addEventListener('click', function () {
+        var hidden = pwdInput.type === 'password';
+        pwdInput.type = hidden ? 'text' : 'password';
+        pwdEye.textContent = hidden ? 'visibility_off' : 'visibility';
+        pwdBtn.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
+      });
+
+      /* ---------- Shared success handler ---------- */
+      function onAuthSuccess(data) {
+        Store.token = data.token;
+        Store.user = data.user;
+        toast('Welcome, ' + data.user.name);
+        location.href = 'index.html';
+      }
+
+      /* ---------- Login / Register submit ---------- */
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+      submitBtn.addEventListener('click', async function () {
+        if (submitBtn.disabled) return;
+        var email = document.getElementById('auth-email').value.trim();
+        var password = pwdInput.value;
+        if (!email) { toast('Please enter your email', false); return; }
+        if (!password) { toast('Please enter your password', false); return; }
+
+        var path = '/auth/login';
+        var body = { email: email, password: password };
+
+        if (isSignup) {
+          var name = document.getElementById('auth-name').value.trim();
+          var city = document.getElementById('auth-city').value;
+          if (!name) { toast('Please enter your full name', false); return; }
+          if (password.length < 6) { toast('Password must be at least 6 characters', false); return; }
+          path = '/auth/register';
+          body = { name: name, email: email, password: password, location: city };
+        }
+
+        setBusy(submitBtn, submitLabel, true, 'Sending…', submitIdle);
+        try {
+          var data = await api('POST', path, body);
+          onAuthSuccess(data);
+        } catch (e) {
+          toast(e.message, false);
+          setBusy(submitBtn, submitLabel, false, 'Sending…', submitIdle);
+        }
+      });
+
+      /* ---------- Google (not wired to a provider) ---------- */
+      document.getElementById('btn-google').addEventListener('click', function () {
+        toast('Google sign-in is not available yet', false);
+      });
+
+      /* ---------- Phone OTP ---------- */
+      var otpCard = document.getElementById('otp-card');
+      var otpOpenBtn = document.getElementById('btn-otp-open');
+      var otpPhone = document.getElementById('otp-phone');
+      var otpDevHint = document.getElementById('otp-dev-hint');
+      var otpDevCode = document.getElementById('otp-dev-code');
+      var otpCodeGroup = document.getElementById('otp-code-group');
+      var otpCode = document.getElementById('otp-code');
+      var currentPhone = '';
+
+      otpOpenBtn.addEventListener('click', function () {
+        var willShow = otpCard.hidden;
+        otpCard.hidden = !willShow;
+        otpOpenBtn.setAttribute('aria-expanded', String(willShow));
+        if (willShow) otpPhone.focus();
+      });
+
+      function phoneDigits(value) {
+        var d = String(value || '').replace(/\D/g, '');
+        if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+        if (d.length > 10) d = d.slice(-10);
+        return d;
+      }
+
+      async function sendOtp() {
+        var digits = phoneDigits(otpPhone.value);
+        if (digits.length !== 10) { toast('Enter a valid 10-digit phone number', false); return; }
+        currentPhone = '+91' + digits;
+        otpPhone.value = digits;
+
+        setBusy(otpSendBtn, otpSendLabel, true, 'Sending…', otpSendIdle);
+        otpResendBtn.disabled = true;
+        otpResendBtn.innerHTML = otpResendBusy;
+        try {
+          var data = await api('POST', '/auth/otp/request', { phone: currentPhone });
+          otpCodeGroup.hidden = false;
+          otpCode.value = '';
+          if (data && data.devCode) {
+            otpDevHint.hidden = false;
+            otpDevCode.textContent = 'Dev code: ' + esc(String(data.devCode));
+          } else {
+            otpDevHint.hidden = true;
+            otpDevCode.textContent = 'Dev code: —';
+          }
+          toast((data && data.message) || 'OTP sent to ' + currentPhone);
+          otpCode.focus();
+        } catch (e) {
+          toast(e.message, false);
+        } finally {
+          setBusy(otpSendBtn, otpSendLabel, false, 'Sending…', otpSendIdle);
+          otpResendBtn.disabled = false;
+          otpResendBtn.innerHTML = otpResendIdle;
+        }
+      }
+
+      otpSendBtn.addEventListener('click', function () {
+        if (otpSendBtn.disabled) return;
+        sendOtp();
+      });
+
+      otpResendBtn.addEventListener('click', function () {
+        if (otpResendBtn.disabled) return;
+        sendOtp();
+      });
+
+      otpVerifyBtn.addEventListener('click', async function () {
+        if (otpVerifyBtn.disabled) return;
+        if (!currentPhone) { toast('Request a code first', false); return; }
+        var code = otpCode.value.replace(/\D/g, '');
+        if (code.length !== 6) { toast('Enter the 6-digit code', false); return; }
+
+        setBusy(otpVerifyBtn, otpVerifyLabel, true, 'Sending…', otpVerifyIdle);
+        otpSendBtn.disabled = true;
+        otpResendBtn.disabled = true;
+        try {
+          var data = await api('POST', '/auth/otp/verify', { phone: currentPhone, code: code });
+          onAuthSuccess(data);
+        } catch (e) {
+          toast(e.message, false);
+          setBusy(otpVerifyBtn, otpVerifyLabel, false, 'Sending…', otpVerifyIdle);
+          otpSendBtn.disabled = false;
+          otpResendBtn.disabled = false;
+        }
+      });
+
+      /* Enter key submits the OTP code */
+      otpCode.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); otpVerifyBtn.click(); }
+      });
+
+      /* Digits-only tidy-up */
+      otpCode.addEventListener('input', function () {
+        otpCode.value = otpCode.value.replace(/\D/g, '').slice(0, 6);
+      });
+      otpPhone.addEventListener('input', function () {
+        otpPhone.value = phoneDigits(otpPhone.value);
+      });
+    })();
+  </script>
+
+</body></html>
