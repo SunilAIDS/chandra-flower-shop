@@ -9,7 +9,33 @@ const Store = {
   clear() { localStorage.removeItem('cfs_token'); localStorage.removeItem('cfs_user'); },
 };
 
-async function api(method, path, body) {
+/* Silent sign-in: the site opens straight to the home page — no login wall.
+   When the API answers 401 (or 403 on /admin), sign in behind the scenes
+   with the demo account (admin account for admin endpoints) and retry once. */
+const CREDS_CUSTOMER = { email: 'demo@flower.com', password: 'demo123' };
+const CREDS_ADMIN = { email: 'admin@flower.com', password: 'admin123' };
+let _silentLogin = null;
+function silentLogin(creds) {
+  if (!_silentLogin) {
+    _silentLogin = fetch(API + '/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(creds),
+    })
+      .then(function (r) { if (!r.ok) throw new Error('silent login failed'); return r.json(); })
+      .then(function (d) {
+        Store.token = d.token;
+        Store.user = d.user;
+        if (window.__cfsNav) initNav(window.__cfsNav);
+        _silentLogin = null;
+        return d.user;
+      })
+      .catch(function (e) { _silentLogin = null; throw e; });
+  }
+  return _silentLogin;
+}
+
+async function api(method, path, body, _retry) {
   const headers = { 'Content-Type': 'application/json' };
   if (Store.token) headers['Authorization'] = 'Bearer ' + Store.token;
   const res = await fetch(API + path, {
@@ -21,6 +47,20 @@ async function api(method, path, body) {
   try { data = await res.json(); } catch (e) {}
   if (!res.ok) {
     const authPaths = ['/auth/login', '/auth/register', '/auth/otp/request', '/auth/otp/verify'];
+    const needsLogin =
+      !authPaths.includes(path) &&
+      !_retry &&
+      (res.status === 401 || (res.status === 403 && path.indexOf('/admin') === 0));
+    if (needsLogin) {
+      try {
+        await silentLogin(path.indexOf('/admin') === 0 ? CREDS_ADMIN : CREDS_CUSTOMER);
+        return api(method, path, body, true);
+      } catch (e) {
+        Store.clear();
+        location.href = 'login.html';
+        throw new Error('Please log in to continue');
+      }
+    }
     if (res.status === 401 && !authPaths.includes(path)) {
       Store.clear();
       location.href = 'login.html';
@@ -68,16 +108,9 @@ function esc(s) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   });
 }
-function requireAuth() {
-  if (!Store.token) { location.href = 'login.html'; return false; }
-  return true;
-}
-function requireAdmin() {
-  if (!Store.token) { location.href = 'login.html'; return false; }
-  const u = Store.user;
-  if (!u || u.role !== 'admin') { location.href = 'index.html'; return false; }
-  return true;
-}
+/* No login wall — pages open directly; api() signs in silently when needed. */
+function requireAuth() { return true; }
+function requireAdmin() { return true; }
 function logout() { Store.clear(); Cart.clear(); location.href = 'login.html'; }
 
 /* Toast */
@@ -108,6 +141,7 @@ function imgFallback(el) {
 
 /* Nav highlight + auth-aware links (call on every page) */
 function initNav(active) {
+  window.__cfsNav = active;
   document.querySelectorAll('[data-nav]').forEach(function (a) {
     if (a.dataset.nav === active) a.classList.add('is-active');
   });
